@@ -1,26 +1,131 @@
 @import "tailwindcss";
+@source "../**/*.{js,ts,jsx,tsx,mdx}";
+
+/* Druk Font Family */
+@font-face {
+  font-family: 'Druk Wide';
+  src: url('/fonts/druk/DrukWide-Super-Trial.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk Wide';
+  src: url('/fonts/druk/DrukWide-Heavy-Trial.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk Wide';
+  src: url('/fonts/druk/DrukWide-Bold-Trial.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk Wide';
+  src: url('/fonts/druk/DrukWide-Medium-Trial.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk Text Wide';
+  src: url('/fonts/druk/DrukTextWide-Bold-Trial.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk Text Wide';
+  src: url('/fonts/druk/DrukTextWide-Medium-Trial.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk';
+  src: url('/fonts/druk/Druk-Super-Trial.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk';
+  src: url('/fonts/druk/Druk-Heavy-Trial.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-brown: #3B2418;
+  --color-cream: #F2E8DA;
+  --color-cream-light: #FAF5EE;
+  --color-baby-blue: #8EC5FF;
+  --color-baby-blue-hover: #7AB4F2;
+
+  --background: #F2E8DA;
+  --foreground: #3B2418;
+
+  --font-druk-wide: 'Druk Wide', Impact, 'Arial Black', sans-serif;
+  --font-druk: 'Druk', Impact, 'Arial Black', sans-serif;
 }
 
 @theme inline {
+  --color-brand-brown: var(--color-brown);
+  --color-brand-cream: var(--color-cream);
+  --color-brand-cream-light: var(--color-cream-light);
+  --color-brand-blue: var(--color-baby-blue);
+  --color-brand-blue-hover: var(--color-baby-blue-hover);
+
+  --font-druk-wide: var(--font-druk-wide);
+  --font-druk: var(--font-druk);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.font-luxury-brand {
+  font-family: 'Bodoni MT', Didot, 'Playfair Display', 'Cinzel', Georgia, serif;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.font-druk-wide {
+  font-family: var(--font-druk-wide);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.font-druk-text-wide {
+  font-family: 'Druk Text Wide', 'Druk Wide', Impact, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.font-druk {
+  font-family: var(--font-druk);
+  font-weight: 900;
+  text-transform: uppercase;
 }
