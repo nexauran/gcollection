@@ -60,20 +60,20 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-40 pt-3 sm:pt-6 px-3.5 sm:px-6 md:px-8">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
-          {/* 1. Left Pill: Official G Collection Logo */}
+          {/* 1. Left Pill: Official G Collection Logo (Enlarged & Symmetrical) */}
           <Link
             href="/"
-            className="group flex items-center px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/80 hover:bg-white backdrop-blur-2xl border border-[#3B2418]/10 hover:border-[#3B2418]/25 ring-1 ring-white/80 shadow-[0_4px_20px_rgba(59,36,24,0.06),0_1px_3px_rgba(59,36,24,0.04)] hover:shadow-[0_8px_28px_rgba(59,36,24,0.12)] transition-all duration-300 shrink-0"
+            className="group flex items-center justify-center h-11 sm:h-12 px-4 sm:px-5 rounded-full bg-white/80 hover:bg-white backdrop-blur-xl border border-white/80 hover:border-[#3B2418]/20 ring-1 ring-[#3B2418]/5 shadow-[0_8px_30px_rgb(59,36,24,0.06)] hover:shadow-[0_8px_28px_rgba(59,36,24,0.12)] transition-all duration-300 shrink-0"
           >
             <img
               src="/logo.png"
               alt="G COLLECTION"
-              className="h-7 sm:h-8.5 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-2xs"
+              className="h-8 sm:h-9 w-auto max-w-[125px] sm:max-w-[145px] object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-2xs"
             />
           </Link>
 
           {/* 2. Center Pill: Direct Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-white/55 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(59,36,24,0.06)] ring-1 ring-[#3B2418]/5">
+          <nav className="hidden lg:flex items-center h-11 sm:h-12 gap-1 px-2 rounded-full bg-white/55 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(59,36,24,0.06)] ring-1 ring-[#3B2418]/5">
             {navLinks.map((link) => {
               const isActive =
                 link.href === "/"
@@ -98,7 +98,7 @@ export default function Navbar() {
 
           {/* 3. Right Pill: Actions (Wishlist, Cart, Account, Hamburger) */}
           <div className="flex items-center">
-            <div className="flex items-center gap-1 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/80 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(59,36,24,0.06)] ring-1 ring-[#3B2418]/5 shrink-0">
+            <div className="flex items-center h-11 sm:h-12 gap-1 sm:gap-2 px-2 sm:px-3 rounded-full bg-white/80 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(59,36,24,0.06)] ring-1 ring-[#3B2418]/5 shrink-0">
               {/* Wishlist Icon (Desktop only) */}
               <Link
                 href="/wishlist"
@@ -161,7 +161,7 @@ export default function Navbar() {
                   onClick={() => setMobileMenuOpen(true)}
                   aria-label="Open navigation menu"
                   aria-expanded={mobileMenuOpen}
-                  className="w-10 h-10 -mr-1 flex items-center justify-center rounded-full text-[#3B2418] hover:bg-[#3B2418]/10 active:bg-[#3B2418]/20 transition-all duration-150 cursor-pointer select-none touch-manipulation"
+                  className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full text-[#3B2418] hover:bg-[#3B2418]/10 active:bg-[#3B2418]/20 transition-all duration-150 cursor-pointer select-none touch-manipulation"
                 >
                   <Menu className="w-5 h-5 pointer-events-none" />
                 </button>

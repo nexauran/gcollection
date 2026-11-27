@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
     "anime-backpack-voltage.ngrok-free.dev",
     "*.ngrok-free.dev",
     "*.ngrok.app",
+    "10.76.176.226",
+    "10.76.176.226:3000",
     "localhost:3000",
     "127.0.0.1:3000",
   ],

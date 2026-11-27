@@ -7,17 +7,17 @@ import { Sparkles, ChevronDown } from "lucide-react";
 export default function Home() {
   return (
     <div className="relative min-h-[100svh] w-full bg-[#F2E8DA] text-[#3B2418] flex flex-col justify-between items-center px-4 sm:px-6 md:px-8 pt-24 sm:pt-32 md:pt-36 pb-4 sm:pb-6 overflow-hidden selection:bg-[#8EC5FF] selection:text-[#3B2418]">
-      
+
       {/* 0. Frosted Glass Floating Navbar */}
       <Navbar />
-      
+
       {/* =========================================================================
           1. BACKGROUND & VISUAL ATELIER TEXTURES
       ========================================================================= */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
-        
+
         {/* Soft Ambient Warm Sunlight Center Glow */}
-        <div 
+        <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[700px] pointer-events-none opacity-85"
           style={{
             background: "radial-gradient(ellipse at center, rgba(255, 252, 246, 0.95) 0%, rgba(242, 232, 218, 0.5) 45%, transparent 75%)",
@@ -25,7 +25,7 @@ export default function Home() {
         />
 
         {/* Soft Warm Amber Atelier Radiance Behind Center */}
-        <div 
+        <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[400px] rounded-full blur-[90px] opacity-45 pointer-events-none"
           style={{
             background: "radial-gradient(ellipse at center, rgba(232, 168, 100, 0.5) 0%, rgba(245, 195, 130, 0.25) 50%, transparent 75%)"
@@ -33,7 +33,7 @@ export default function Home() {
         />
 
         {/* Subtle Tactile Dot-Matrix Craft Grid */}
-        <div 
+        <div
           className="absolute inset-0 opacity-[0.045]"
           style={{
             backgroundImage: "radial-gradient(#3B2418 1px, transparent 1px)",
@@ -46,17 +46,17 @@ export default function Home() {
         <div className="absolute -bottom-20 -right-20 w-[420px] h-[420px] rounded-full border-[42px] border-[#3B2418]/[0.03] pointer-events-none" />
 
         {/* Abstract Paint Stroke & Ink Wash Watermarks */}
-        <svg 
+        <svg
           className="absolute top-1/4 left-1/12 w-64 h-32 opacity-[0.04] text-[#3B2418] pointer-events-none transform -rotate-12"
-          viewBox="0 0 200 60" 
+          viewBox="0 0 200 60"
           fill="currentColor"
         >
           <path d="M5,25 Q45,5 95,20 T190,15 Q140,45 85,35 T5,25 Z" />
         </svg>
 
-        <svg 
+        <svg
           className="absolute bottom-1/4 right-1/12 w-72 h-36 opacity-[0.04] text-[#3B2418] pointer-events-none transform rotate-6"
-          viewBox="0 0 200 60" 
+          viewBox="0 0 200 60"
           fill="currentColor"
         >
           <path d="M10,20 Q60,40 120,15 T195,30 Q130,55 70,40 T10,20 Z" />
@@ -83,12 +83,12 @@ export default function Home() {
           3. MAIN HERO STAGE: BRAND MESSAGING, LOGO, CTAs
       ========================================================================= */}
       <div className="relative z-10 flex-1 flex flex-col justify-center items-center text-center max-w-4xl mx-auto w-full my-auto py-2">
-        
+
         {/* Central Dominant Logo Stage with Elliptical Orbit & Atelier Backlight Effects */}
         <div className="relative mt-4 sm:mt-6 md:mt-8 mb-2 sm:mb-3 flex items-center justify-center w-full max-w-4xl lg:max-w-5xl px-2 sm:px-4">
-          
+
           {/* 1. Core Pulsing Warm Atelier Backlight */}
-          <div 
+          <div
             className="absolute w-[88%] sm:w-[80%] h-[125%] sm:h-[140%] rounded-[100%] blur-[60px] sm:blur-[85px] pointer-events-none opacity-70 animate-pulse duration-[4000ms]"
             style={{
               background: "radial-gradient(ellipse at center, rgba(238, 178, 112, 0.6) 0%, rgba(245, 215, 160, 0.3) 45%, transparent 75%)"
@@ -96,12 +96,12 @@ export default function Home() {
           />
 
           {/* 2. Outer Dashed Orbital Ring (Slow Clockwise Rotation) */}
-          <div 
+          <div
             className="absolute w-[108%] sm:w-[114%] h-[138%] sm:h-[150%] rounded-[100%] border border-[#3B2418]/15 border-dashed pointer-events-none transform -rotate-6 animate-[spin_80s_linear_infinite]"
           />
 
           {/* 3. Inner Fine Bronze Orbital Ring with Cardinal Pointers */}
-          <div 
+          <div
             className="absolute w-[98%] sm:w-[104%] h-[120%] sm:h-[132%] rounded-[100%] border border-[#C88A4B]/35 pointer-events-none transform rotate-3 animate-[spin_100s_linear_infinite_reverse]"
           >
             <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 text-[9px] text-[#C88A4B]/80 font-mono select-none">+</span>
@@ -111,41 +111,41 @@ export default function Home() {
           </div>
 
           {/* 4. Delicate Artisan Drafting Sunburst Astrolabe Dial */}
-          <svg 
-            className="absolute w-[110%] sm:w-[125%] h-[145%] sm:h-[165%] opacity-20 text-[#C88A4B] pointer-events-none select-none animate-[spin_120s_linear_infinite]" 
+          <svg
+            className="absolute w-[110%] sm:w-[125%] h-[145%] sm:h-[165%] opacity-20 text-[#C88A4B] pointer-events-none select-none animate-[spin_120s_linear_infinite]"
             viewBox="0 0 400 400"
           >
             <circle cx="200" cy="200" r="135" fill="none" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 6" />
             <circle cx="200" cy="200" r="170" fill="none" stroke="currentColor" strokeWidth="0.6" strokeDasharray="8 8" />
             {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
-              <line 
-                key={deg} 
-                x1="200" 
-                y1="22" 
-                x2="200" 
-                y2="46" 
-                stroke="currentColor" 
-                strokeWidth="0.8" 
-                transform={`rotate(${deg} 200 200)`} 
+              <line
+                key={deg}
+                x1="200"
+                y1="22"
+                x2="200"
+                y2="46"
+                stroke="currentColor"
+                strokeWidth="0.8"
+                transform={`rotate(${deg} 200 200)`}
               />
             ))}
           </svg>
 
-          {/* Central Logo: Enlaraged Horizontally Sideways for Maximum Dominance */}
-          <div className="relative z-10 w-[96%] max-w-[420px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[820px] transition-transform duration-500 hover:scale-[1.02]">
-            <img 
-              src="/logo.png" 
-              alt="G COLLECTION Brand Logo" 
-              className="w-full h-auto object-contain drop-shadow-[0_16px_36px_rgba(59,36,24,0.18)] filter"
+          {/* Central Logo: Enlaraged Horizontally Sideways */}
+          <div className="relative z-10 w-[96%] max-w-[420px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[820px] transition-all duration-500 hover:scale-[1.02]">
+            <img
+              src="/logo.png"
+              alt="G COLLECTION Brand Logo"
+              className="w-full h-auto object-contain drop-shadow-[0_18px_38px_rgba(59,36,24,0.22)] filter transition-all duration-500 hover:drop-shadow-[0_24px_48px_rgba(59,36,24,0.3)]"
             />
           </div>
         </div>
 
-        {/* Above Tagline: The G Collection with G in baby blue */}
-        <div className="mt-3 sm:mt-4 animate-in fade-in duration-500">
-          <span className="font-luxury-brand text-xs sm:text-sm md:text-[15px] font-bold uppercase tracking-[0.26em] text-[#3B2418]">
-            The <span className="text-[#8EC5FF] font-black drop-shadow-2xs">G</span> Collection
-          </span>
+        {/* The G Collection: Enlarged horizontally to match the length of the logo */}
+        <div className="mt-3 sm:mt-4 w-[96%] max-w-[420px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[820px] flex items-center justify-center animate-in fade-in duration-500">
+          <h1 className="font-luxury-brand text-lg sm:text-2xl md:text-3xl lg:text-[2.35rem] font-bold uppercase tracking-[0.24em] sm:tracking-[0.32em] md:tracking-[0.36em] text-[#3B2418] text-center w-full leading-none drop-shadow-2xs">
+            THE <span className="text-[#8EC5FF] font-black">G</span> COLLECTION
+          </h1>
         </div>
 
         {/* Below Logo: Brand Tagline */}
@@ -167,7 +167,7 @@ export default function Home() {
 
         {/* Two CTA Buttons */}
         <div className="mt-4 sm:mt-5 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 w-full sm:w-auto px-4">
-          
+
           {/* Primary CTA: SHOP NOW → */}
           <a
             href="/shop"
