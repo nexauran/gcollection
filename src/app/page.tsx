@@ -141,13 +141,11 @@ export default function Home() {
           </div>
         </div>
 
-        {/* The G Collection: Bold sans font matching the headline with brown box badge for 'G' */}
+        {/* The G Collection: Druk Wide with Brown Box & Baby Blue G */}
         <div className="mt-3.5 sm:mt-5 w-[96%] max-w-[420px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[820px] flex items-center justify-center animate-in fade-in duration-500">
-          <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-black uppercase tracking-tight sm:tracking-normal md:tracking-wide text-[#3B2418] text-center w-full leading-none drop-shadow-2xs flex items-center justify-center flex-wrap gap-1.5 sm:gap-2">
+          <h1 className="font-druk-wide text-xl sm:text-2xl md:text-3xl text-[#3B2418] text-center w-full leading-none flex items-center justify-center flex-wrap gap-1.5 sm:gap-2">
             <span>THE</span>
-            <span className="inline-flex items-center justify-center bg-[#3B2418] text-[#FAF5EE] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-sm transform -rotate-1">
-              G
-            </span>
+            <span className="bg-[#3B2418] text-[#8EC5FF] px-2 py-0.5 rounded-sm">G</span>
             <span>COLLECTION</span>
           </h1>
         </div>
