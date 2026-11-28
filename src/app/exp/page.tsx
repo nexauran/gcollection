@@ -199,70 +199,285 @@ export default function ExperimentPage() {
             {/* -------------------------------------------------------------
                 NAV 01: Floating Glassmorphism Island Pill
             ------------------------------------------------------------- */}
-            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2">
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between lg:col-span-2">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#3B2418] text-[#FAF5EE] uppercase">
-                      NAV 01
+                      NAV 01 &bull; FEATURED
                     </span>
-                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Floating Glass Island</h3>
+                    <h3 className="font-bold text-sm uppercase text-[#3B2418]">
+                      Floating Glass Island & Interactive Mobile Phone Simulator
+                    </h3>
                   </div>
+                  <p className="text-xs text-[#3B2418]/65">
+                    Click tabs on the dock below to watch the tab screen switch live in the iPhone simulator!
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
                   <button
                     onClick={() => setPinnedNav(pinnedNav === 1 ? null : 1)}
-                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-full bg-white border border-[#3B2418]/15 text-[10px] font-mono font-bold uppercase text-[#3B2418] hover:border-[#3B2418] flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer"
                   >
-                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
-                    <span>{pinnedNav === 1 ? "Unpin" : "Pin to Screen"}</span>
+                    <Smartphone className="w-3.5 h-3.5 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 1 ? "Unpin from Screen" : "Pin to Screen Bottom"}</span>
                   </button>
                 </div>
-                <p className="text-[11px] text-[#3B2418]/65 mb-4">
-                  Elevated floating pill with frosted blur, rounded edges, and warm tactile shadows.
-                </p>
               </div>
 
-              {/* Live Interactive Dock with Ultra Glassmorphism & Liquid Sliding Animation */}
-              <div className="py-4 px-2 flex justify-center">
-                <div className="w-full max-w-sm relative group">
-                  {/* Ambient Luminous Glass Halo */}
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8EC5FF]/30 via-white/40 to-[#C88A4B]/25 blur-lg -z-10 opacity-70 group-hover:opacity-100 transition-opacity" />
+              {/* Live Interactive Phone Simulator Canvas */}
+              <div className="py-2 flex flex-col items-center justify-center">
+                
+                {/* Simulated iPhone Device Frame */}
+                <div className="w-full max-w-[340px] sm:max-w-[370px] h-[580px] rounded-[40px] border-[8px] border-[#2A160C] shadow-[0_25px_60px_rgba(59,36,24,0.22)] bg-[#F2E8DA] flex flex-col justify-between overflow-hidden relative">
+                  
+                  {/* Phone Top Notch / Dynamic Island */}
+                  <div className="pt-2 px-6 flex items-center justify-between text-[11px] font-bold text-[#3B2418]/80 select-none z-30">
+                    <span>9:41</span>
+                    <div className="w-20 h-4 bg-[#2A160C] rounded-full mx-auto" />
+                    <div className="flex items-center gap-1 text-[10px]">
+                      <span>5G</span>
+                      <div className="w-4 h-2 rounded-xs border border-[#3B2418] p-0.5 flex items-center">
+                        <div className="w-full h-full bg-[#3B2418] rounded-2xs" />
+                      </div>
+                    </div>
+                  </div>
 
-                  <nav className="relative w-full rounded-full bg-white/50 backdrop-blur-2xl border border-white/80 shadow-[0_16px_40px_rgba(59,36,24,0.12),inset_0_1px_2px_rgba(255,255,255,0.9)] ring-1 ring-[#3B2418]/6 p-1.5 flex items-center justify-between overflow-hidden">
-                    {/* Liquid Sliding Active Capsule Pill */}
-                    <div 
-                      className="absolute top-1.5 bottom-1.5 rounded-full bg-[#3B2418] shadow-[0_4px_16px_rgba(59,36,24,0.22)] transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] z-0"
-                      style={{
-                        width: `calc((100% - 12px) / ${nav1Tabs.length})`,
-                        left: `calc(6px + ${nav1ActiveIndex} * ((100% - 12px) / ${nav1Tabs.length}))`
-                      }}
-                    />
+                  {/* Phone Top Capsule Header */}
+                  <div className="px-4 py-2 flex items-center justify-between border-b border-[#3B2418]/8 bg-white/40 backdrop-blur-md z-20">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-6 h-6 rounded-md bg-[#3B2418] text-[#FAF5EE] font-black text-xs flex items-center justify-center">
+                        G
+                      </div>
+                      <span className="font-druk-wide text-[10px] text-[#3B2418] tracking-wider">G COLLECTION</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-mono text-[#3B2418]/60">JAIPUR</span>
+                      <div className="w-6 h-6 rounded-full bg-white border border-[#3B2418]/10 flex items-center justify-center">
+                        <ShoppingBag className="w-3 h-3 text-[#3B2418]" />
+                      </div>
+                    </div>
+                  </div>
 
-                    {nav1Tabs.map((tab, idx) => {
-                      const Icon = tab.icon;
-                      const isActive = nav1ActiveIndex === idx;
-                      return (
-                        <button
-                          key={tab.id}
-                          onClick={() => handleTabClick(1, tab.id)}
-                          className="relative z-10 flex-1 flex flex-col items-center justify-center py-2 rounded-full transition-all duration-300 cursor-pointer select-none group/tab"
-                        >
-                          <Icon className={`w-4 h-4 transition-all duration-300 ${
-                            isActive 
-                              ? "text-[#FAF5EE] scale-110 drop-shadow-xs" 
-                              : "text-[#3B2418]/65 group-hover/tab:text-[#3B2418] group-hover/tab:scale-105"
-                          }`} />
-                          <span className={`text-[9px] font-bold mt-0.5 tracking-tight transition-colors duration-300 ${
-                            isActive ? "text-[#FAF5EE]" : "text-[#3B2418]/65 group-hover/tab:text-[#3B2418]"
-                          }`}>
-                            {tab.label}
+                  {/* Dynamic Tab Viewport (Changes based on selected tab!) */}
+                  <div className="flex-1 overflow-y-auto px-4 py-3 select-none">
+                    
+                    {/* TAB VIEW 1: HOME */}
+                    {activeNavTabs[1] === "home" && (
+                      <div className="space-y-3 animate-in fade-in zoom-in-95 duration-200">
+                        <div className="p-4 rounded-2xl bg-white/80 border border-[#3B2418]/10 shadow-2xs text-center">
+                          <span className="text-[8px] font-mono uppercase tracking-[0.25em] text-[#C88A4B] font-bold">
+                            ATELIER FRONTPAGE
                           </span>
-                          {isActive && (
-                            <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-[#8EC5FF] animate-pulse" />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </nav>
+                          <h4 className="font-druk-wide text-base text-[#3B2418] mt-1 leading-tight">
+                            THE <span className="bg-[#3B2418] text-[#8EC5FF] px-1.5 py-0.5 rounded-xs">G</span> COLLECTION
+                          </h4>
+                          <p className="text-[10px] text-[#3B2418]/70 mt-1 font-medium">
+                            CRAFT &bull; CREATE &bull; GIFT
+                          </p>
+                          <div className="mt-2.5 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#3B2418] text-[#FAF5EE] text-[9px] font-bold uppercase tracking-wider">
+                            <span>Browse New Drops</span>
+                            <ArrowRight className="w-2.5 h-2.5" />
+                          </div>
+                        </div>
+
+                        {/* Quick Category Chips */}
+                        <div>
+                          <span className="block text-[9px] font-mono text-[#3B2418]/50 uppercase tracking-wider mb-1.5 font-bold">
+                            Explore Craft Sectors
+                          </span>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {["Art & Craft", "Fine Stationery", "DIY Studio Kits", "Gift Boxes"].map(c => (
+                              <div key={c} className="p-2 rounded-xl bg-white/60 border border-[#3B2418]/8 text-[10px] font-bold text-[#3B2418] flex items-center justify-between">
+                                <span>{c}</span>
+                                <ChevronRight className="w-3 h-3 text-[#3B2418]/30" />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Highlight Card */}
+                        <div className="p-3 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/10 flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-[#8EC5FF]/30 border border-[#8EC5FF]/50 flex items-center justify-center text-xs">
+                            🎨
+                          </div>
+                          <div>
+                            <span className="text-[10px] font-bold text-[#3B2418] block">Atelier Acrylic Pigment Kit</span>
+                            <span className="text-[9px] font-mono text-[#3B2418]/60">₹1,299 &bull; Hand-ground pigment</span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* TAB VIEW 2: SHOP / CATALOG */}
+                    {activeNavTabs[1] === "shop" && (
+                      <div className="space-y-3 animate-in fade-in zoom-in-95 duration-200">
+                        {/* Mini Search */}
+                        <div className="p-2 rounded-xl bg-white border border-[#3B2418]/12 flex items-center gap-2 shadow-2xs">
+                          <Search className="w-3.5 h-3.5 text-[#3B2418]/40 ml-1" />
+                          <span className="text-[10px] text-[#3B2418]/40">Search 60+ artisan products...</span>
+                        </div>
+
+                        {/* Product Grid */}
+                        <div className="grid grid-cols-2 gap-2">
+                          {[
+                            { name: "Handmade Journal", price: "₹499", tag: "STATIONERY" },
+                            { name: "Resin Art Starter", price: "₹899", tag: "DIY KIT" },
+                            { name: "Bronze Compass", price: "₹1,450", tag: "KEEPSAKE" },
+                            { name: "Craft Gift Hamper", price: "₹2,199", tag: "GIFT BOX" },
+                          ].map(item => (
+                            <div key={item.name} className="p-2.5 rounded-xl bg-white/90 border border-[#3B2418]/10 flex flex-col justify-between shadow-2xs">
+                              <div>
+                                <span className="text-[7.5px] font-mono text-[#C88A4B] font-bold">{item.tag}</span>
+                                <h5 className="font-bold text-[10px] text-[#3B2418] leading-tight mt-0.5">{item.name}</h5>
+                              </div>
+                              <div className="mt-2 flex items-center justify-between pt-1.5 border-t border-[#3B2418]/8">
+                                <span className="font-mono text-[9px] font-bold text-[#3B2418]">{item.price}</span>
+                                <span className="text-[8px] font-bold px-1.5 py-0.5 rounded-md bg-[#3B2418] text-white">+ Bag</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* TAB VIEW 3: ORDERS */}
+                    {activeNavTabs[1] === "orders" && (
+                      <div className="space-y-3 animate-in fade-in zoom-in-95 duration-200">
+                        <div className="p-3.5 rounded-2xl bg-white border border-[#3B2418]/12 shadow-2xs">
+                          <div className="flex items-center justify-between pb-2 border-b border-[#3B2418]/8">
+                            <span className="text-[9px] font-mono font-bold text-[#3B2418]">ORDER #GC-9042</span>
+                            <span className="text-[8px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                              IN TRANSIT
+                            </span>
+                          </div>
+                          
+                          <div className="py-2.5 space-y-2">
+                            <div className="flex items-center gap-2 text-[9px] text-[#3B2418]">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                              <span>Dispatched from Jaipur Atelier</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-[9px] text-[#3B2418] font-bold">
+                              <Package className="w-3.5 h-3.5 text-[#8EC5FF]" />
+                              <span>Expected Delivery: Tomorrow, 2:00 PM</span>
+                            </div>
+                          </div>
+
+                          <div className="pt-2 border-t border-[#3B2418]/8 flex items-center justify-between text-[9px]">
+                            <span className="text-[#3B2418]/60">2 items &bull; ₹1,798</span>
+                            <span className="font-bold text-[#3B2418] underline">View Details</span>
+                          </div>
+                        </div>
+
+                        <div className="p-3 rounded-xl bg-white/60 border border-[#3B2418]/10 text-center">
+                          <span className="text-[10px] text-[#3B2418]/70 block font-medium">Looking for another order?</span>
+                          <span className="text-[9px] font-mono text-[#8EC5FF] font-bold mt-0.5 block">Enter Order ID & Tracking &rarr;</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* TAB VIEW 4: SAVED / WISHLIST */}
+                    {activeNavTabs[1] === "wishlist" && (
+                      <div className="space-y-2.5 animate-in fade-in zoom-in-95 duration-200">
+                        <div className="flex items-center justify-between px-1">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#3B2418]">
+                            Saved Atelier Pieces (2)
+                          </span>
+                          <span className="text-[9px] font-mono text-[#3B2418]/50">WISHLIST</span>
+                        </div>
+
+                        {[
+                          { title: "Ceramic Palette & Knife", price: "₹650", inStock: true },
+                          { title: "Limited Wax Seal Stamp Set", price: "₹1,150", inStock: true },
+                        ].map(w => (
+                          <div key={w.title} className="p-2.5 rounded-xl bg-white border border-[#3B2418]/10 flex items-center justify-between shadow-2xs">
+                            <div className="flex items-center gap-2.5">
+                              <div className="w-8 h-8 rounded-lg bg-[#FAF5EE] border border-[#3B2418]/10 flex items-center justify-center">
+                                <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
+                              </div>
+                              <div>
+                                <h6 className="font-bold text-[10px] text-[#3B2418]">{w.title}</h6>
+                                <span className="font-mono text-[9px] text-[#3B2418]/60">{w.price}</span>
+                              </div>
+                            </div>
+                            <button className="px-2 py-1 rounded-md bg-[#3B2418] text-[#FAF5EE] text-[8px] font-bold uppercase">
+                              Move to Bag
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* TAB VIEW 5: ACCOUNT */}
+                    {activeNavTabs[1] === "account" && (
+                      <div className="space-y-2.5 animate-in fade-in zoom-in-95 duration-200">
+                        <div className="p-3.5 rounded-2xl bg-white border border-[#3B2418]/12 text-center shadow-2xs">
+                          <div className="w-10 h-10 rounded-full bg-[#3B2418] text-[#FAF5EE] font-bold text-sm flex items-center justify-center mx-auto mb-1.5">
+                            G
+                          </div>
+                          <h5 className="font-bold text-xs text-[#3B2418]">Atelier Collector</h5>
+                          <span className="text-[9px] font-mono text-[#3B2418]/60">collector@gcollection.in</span>
+                        </div>
+
+                        <div className="bg-white/80 rounded-xl border border-[#3B2418]/10 overflow-hidden divide-y divide-[#3B2418]/8 text-[10px] font-bold text-[#3B2418]">
+                          {["Shipping Addresses (1)", "Saved Payment Methods", "Atelier Care & WhatsApp Support", "Sign Out"].map(opt => (
+                            <div key={opt} className="p-2.5 flex items-center justify-between hover:bg-[#FAF5EE] cursor-pointer">
+                              <span>{opt}</span>
+                              <ChevronRight className="w-3 h-3 text-[#3B2418]/30" />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                  </div>
+
+                  {/* Phone Bottom Dock Area: Docked Glassmorphism Island */}
+                  <div className="p-2.5 pb-4 bg-gradient-to-t from-[#F2E8DA] via-[#F2E8DA]/95 to-transparent z-20">
+                    <div className="relative group">
+                      {/* Ambient Luminous Glass Halo */}
+                      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8EC5FF]/30 via-white/40 to-[#C88A4B]/25 blur-md -z-10" />
+
+                      <nav className="relative w-full rounded-full bg-white/60 backdrop-blur-3xl border border-white/80 shadow-[0_12px_30px_rgba(59,36,24,0.15),inset_0_1px_2px_rgba(255,255,255,0.95)] ring-1 ring-[#3B2418]/8 p-1 flex items-center justify-between overflow-hidden">
+                        {/* Liquid Sliding Active Capsule Pill */}
+                        <div 
+                          className="absolute top-1 bottom-1 rounded-full bg-[#3B2418] shadow-[0_4px_12px_rgba(59,36,24,0.22)] transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] z-0"
+                          style={{
+                            width: `calc((100% - 8px) / ${nav1Tabs.length})`,
+                            left: `calc(4px + ${nav1ActiveIndex} * ((100% - 8px) / ${nav1Tabs.length}))`
+                          }}
+                        />
+
+                        {nav1Tabs.map((tab, idx) => {
+                          const Icon = tab.icon;
+                          const isActive = nav1ActiveIndex === idx;
+                          return (
+                            <button
+                              key={tab.id}
+                              onClick={() => handleTabClick(1, tab.id)}
+                              className="relative z-10 flex-1 flex flex-col items-center justify-center py-1.5 rounded-full transition-all duration-300 cursor-pointer select-none"
+                            >
+                              <Icon className={`w-3.5 h-3.5 transition-all duration-300 ${
+                                isActive 
+                                  ? "text-[#FAF5EE] scale-110" 
+                                  : "text-[#3B2418]/65 hover:text-[#3B2418]"
+                              }`} />
+                              <span className={`text-[8px] font-bold mt-0.5 tracking-tight transition-colors duration-300 ${
+                                isActive ? "text-[#FAF5EE]" : "text-[#3B2418]/65"
+                              }`}>
+                                {tab.label}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </nav>
+                    </div>
+
+                    {/* iPhone Home Bar Indicator */}
+                    <div className="w-28 h-1 rounded-full bg-[#3B2418]/25 mx-auto mt-2" />
+                  </div>
+
                 </div>
               </div>
             </div>
@@ -1383,9 +1598,6 @@ export default function ExperimentPage() {
                         }`}>
                           {tab.label}
                         </span>
-                        {isActive && (
-                          <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-[#8EC5FF] animate-pulse" />
-                        )}
                       </button>
                     );
                   })}
