@@ -173,7 +173,7 @@ export default function Home() {
           {/* Primary CTA: SHOP NOW → */}
           <a
             href="/shop"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full bg-[#3B2418] text-[#F2E8DA] hover:bg-[#8EC5FF] hover:text-[#3B2418] font-black text-xs uppercase tracking-[0.16em] shadow-[0_8px_20px_rgba(59,36,24,0.18)] active:scale-95 transition-all duration-300 border border-[#3B2418] cursor-pointer group"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full bg-[#8EC5FF] text-[#3B2418] hover:bg-[#3B2418] hover:text-[#FAF5EE] font-black text-xs uppercase tracking-[0.16em] shadow-[0_8px_25px_rgba(142,197,255,0.4)] hover:shadow-[0_8px_20px_rgba(59,36,24,0.2)] active:scale-95 transition-all duration-300 border border-[#8EC5FF] hover:border-[#3B2418] cursor-pointer group"
           >
             <span>SHOP NOW</span>
             <span className="text-sm group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>

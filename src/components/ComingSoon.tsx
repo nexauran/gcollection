@@ -104,7 +104,7 @@ export default function ComingSoon({
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-full bg-[#3B2418] hover:bg-[#8EC5FF] text-[#FAF5EE] hover:text-[#3B2418] text-xs font-bold uppercase tracking-wider transition-colors duration-200 flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="px-4 py-2 rounded-full bg-[#8EC5FF] hover:bg-[#3B2418] text-[#3B2418] hover:text-[#FAF5EE] text-xs font-bold uppercase tracking-wider transition-colors duration-200 flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 <Bell className="w-3.5 h-3.5" />
                 <span>Notify</span>
