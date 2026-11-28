@@ -72,6 +72,16 @@ export default function ExperimentPage() {
 
   const [nav10Expanded, setNav10Expanded] = useState(false);
 
+  const nav1Tabs = [
+    { id: "home", label: "Home", icon: Home },
+    { id: "shop", label: "Shop", icon: ShoppingBag },
+    { id: "orders", label: "Orders", icon: Package },
+    { id: "wishlist", label: "Saved", icon: Heart },
+    { id: "account", label: "Account", icon: User },
+  ];
+
+  const nav1ActiveIndex = Math.max(0, nav1Tabs.findIndex(t => t.id === (activeNavTabs[1] || "home")));
+
   const handleTabClick = (navId: number, tabKey: string) => {
     setActiveNavTabs(prev => ({ ...prev, [navId]: tabKey }));
   };
@@ -211,34 +221,49 @@ export default function ExperimentPage() {
                 </p>
               </div>
 
-              {/* Live Interactive Dock */}
-              <div className="py-3 px-2 flex justify-center">
-                <nav className="w-full max-w-sm rounded-full bg-white/90 backdrop-blur-xl border border-white/80 shadow-[0_10px_30px_rgba(59,36,24,0.12)] p-1.5 flex items-center justify-between">
-                  {[
-                    { id: "home", label: "Home", icon: Home },
-                    { id: "shop", label: "Shop", icon: ShoppingBag },
-                    { id: "orders", label: "Orders", icon: Package },
-                    { id: "wishlist", label: "Saved", icon: Heart },
-                    { id: "account", label: "Account", icon: User },
-                  ].map((tab) => {
-                    const Icon = tab.icon;
-                    const isActive = activeNavTabs[1] === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        onClick={() => handleTabClick(1, tab.id)}
-                        className={`flex flex-col items-center justify-center py-2 px-3 rounded-full transition-all duration-200 cursor-pointer ${
-                          isActive 
-                            ? "bg-[#3B2418] text-[#FAF5EE] shadow-sm scale-105" 
-                            : "text-[#3B2418]/60 hover:text-[#3B2418]"
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                        <span className="text-[9px] font-bold mt-0.5">{tab.label}</span>
-                      </button>
-                    );
-                  })}
-                </nav>
+              {/* Live Interactive Dock with Ultra Glassmorphism & Liquid Sliding Animation */}
+              <div className="py-4 px-2 flex justify-center">
+                <div className="w-full max-w-sm relative group">
+                  {/* Ambient Luminous Glass Halo */}
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8EC5FF]/30 via-white/40 to-[#C88A4B]/25 blur-lg -z-10 opacity-70 group-hover:opacity-100 transition-opacity" />
+
+                  <nav className="relative w-full rounded-full bg-white/50 backdrop-blur-2xl border border-white/80 shadow-[0_16px_40px_rgba(59,36,24,0.12),inset_0_1px_2px_rgba(255,255,255,0.9)] ring-1 ring-[#3B2418]/6 p-1.5 flex items-center justify-between overflow-hidden">
+                    {/* Liquid Sliding Active Capsule Pill */}
+                    <div 
+                      className="absolute top-1.5 bottom-1.5 rounded-full bg-[#3B2418] shadow-[0_4px_16px_rgba(59,36,24,0.22)] transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] z-0"
+                      style={{
+                        width: `calc((100% - 12px) / ${nav1Tabs.length})`,
+                        left: `calc(6px + ${nav1ActiveIndex} * ((100% - 12px) / ${nav1Tabs.length}))`
+                      }}
+                    />
+
+                    {nav1Tabs.map((tab, idx) => {
+                      const Icon = tab.icon;
+                      const isActive = nav1ActiveIndex === idx;
+                      return (
+                        <button
+                          key={tab.id}
+                          onClick={() => handleTabClick(1, tab.id)}
+                          className="relative z-10 flex-1 flex flex-col items-center justify-center py-2 rounded-full transition-all duration-300 cursor-pointer select-none group/tab"
+                        >
+                          <Icon className={`w-4 h-4 transition-all duration-300 ${
+                            isActive 
+                              ? "text-[#FAF5EE] scale-110 drop-shadow-xs" 
+                              : "text-[#3B2418]/65 group-hover/tab:text-[#3B2418] group-hover/tab:scale-105"
+                          }`} />
+                          <span className={`text-[9px] font-bold mt-0.5 tracking-tight transition-colors duration-300 ${
+                            isActive ? "text-[#FAF5EE]" : "text-[#3B2418]/65 group-hover/tab:text-[#3B2418]"
+                          }`}>
+                            {tab.label}
+                          </span>
+                          {isActive && (
+                            <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-[#8EC5FF] animate-pulse" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </nav>
+                </div>
               </div>
             </div>
 
@@ -1323,32 +1348,49 @@ export default function ExperimentPage() {
       {pinnedNav !== null && (
         <div className="fixed bottom-0 left-0 right-0 z-50 p-4 pointer-events-none flex justify-center animate-in slide-in-from-bottom duration-300">
           <div className="pointer-events-auto w-full max-w-md">
-            {/* Nav 1 Pinned */}
+            {/* Nav 1 Pinned with Ultra Glassmorphism & Liquid Sliding Animation */}
             {pinnedNav === 1 && (
-              <nav className="w-full rounded-full bg-white/95 backdrop-blur-2xl border border-white/80 shadow-[0_12px_40px_rgba(59,36,24,0.22)] p-2 flex items-center justify-between">
-                {[
-                  { id: "home", label: "Home", icon: Home },
-                  { id: "shop", label: "Shop", icon: ShoppingBag },
-                  { id: "orders", label: "Orders", icon: Package },
-                  { id: "wishlist", label: "Saved", icon: Heart },
-                  { id: "account", label: "Account", icon: User },
-                ].map((tab) => {
-                  const Icon = tab.icon;
-                  const isActive = activeNavTabs[1] === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => handleTabClick(1, tab.id)}
-                      className={`flex flex-col items-center justify-center py-2 px-3 rounded-full transition-all duration-200 cursor-pointer ${
-                        isActive ? "bg-[#3B2418] text-[#FAF5EE] shadow-sm scale-105" : "text-[#3B2418]/60 hover:text-[#3B2418]"
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                      <span className="text-[9px] font-bold mt-0.5">{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </nav>
+              <div className="relative group">
+                {/* Luminous Ambient Glow */}
+                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8EC5FF]/30 via-white/40 to-[#C88A4B]/25 blur-xl -z-10 animate-pulse duration-[3000ms]" />
+
+                <nav className="relative w-full rounded-full bg-white/55 backdrop-blur-3xl border border-white/80 shadow-[0_20px_50px_rgba(59,36,24,0.18),inset_0_1px_2px_rgba(255,255,255,0.95)] ring-1 ring-[#3B2418]/8 p-1.5 flex items-center justify-between overflow-hidden">
+                  {/* Liquid Sliding Capsule Pill */}
+                  <div
+                    className="absolute top-1.5 bottom-1.5 rounded-full bg-[#3B2418] shadow-[0_4px_16px_rgba(59,36,24,0.25)] transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] z-0"
+                    style={{
+                      width: `calc((100% - 12px) / ${nav1Tabs.length})`,
+                      left: `calc(6px + ${nav1ActiveIndex} * ((100% - 12px) / ${nav1Tabs.length}))`
+                    }}
+                  />
+
+                  {nav1Tabs.map((tab, idx) => {
+                    const Icon = tab.icon;
+                    const isActive = nav1ActiveIndex === idx;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => handleTabClick(1, tab.id)}
+                        className="relative z-10 flex-1 flex flex-col items-center justify-center py-2 rounded-full transition-all duration-300 cursor-pointer select-none group/tab"
+                      >
+                        <Icon className={`w-4 h-4 transition-all duration-300 ${
+                          isActive 
+                            ? "text-[#FAF5EE] scale-110 drop-shadow-xs" 
+                            : "text-[#3B2418]/65 group-hover/tab:text-[#3B2418] group-hover/tab:scale-105"
+                        }`} />
+                        <span className={`text-[9px] font-bold mt-0.5 tracking-tight transition-colors duration-300 ${
+                          isActive ? "text-[#FAF5EE]" : "text-[#3B2418]/65 group-hover/tab:text-[#3B2418]"
+                        }`}>
+                          {tab.label}
+                        </span>
+                        {isActive && (
+                          <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-[#8EC5FF] animate-pulse" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
             )}
 
             {/* Nav 2 Pinned */}
