@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import BottomNav from "@/components/BottomNav";
 import {
   Heart,
   ShoppingBag,
@@ -333,6 +334,10 @@ export default function Navbar() {
           </div>
         </div>
       )}
+      {/* =========================================================================
+          MOBILE FLOATING GLASS DOCK (Strategy 2)
+      ========================================================================= */}
+      <BottomNav />
     </>
   );
 }

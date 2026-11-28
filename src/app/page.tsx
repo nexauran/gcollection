@@ -6,7 +6,7 @@ import { Sparkles, ChevronDown } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="relative min-h-[100svh] w-full bg-[#F2E8DA] text-[#3B2418] flex flex-col justify-between items-center px-4 sm:px-6 md:px-8 pt-24 sm:pt-32 md:pt-36 pb-4 sm:pb-6 overflow-hidden selection:bg-[#8EC5FF] selection:text-[#3B2418]">
+    <div className="relative min-h-[100svh] w-full bg-[#F2E8DA] text-[#3B2418] flex flex-col justify-between items-center px-4 sm:px-6 md:px-8 pt-24 sm:pt-32 md:pt-36 pb-24 lg:pb-6 overflow-hidden selection:bg-[#8EC5FF] selection:text-[#3B2418]">
 
       {/* 0. Frosted Glass Floating Navbar */}
       <Navbar />
