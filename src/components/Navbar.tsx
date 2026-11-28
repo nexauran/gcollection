@@ -16,6 +16,10 @@ import {
   Info,
   Home as HomeIcon,
   ChevronRight,
+  Sun,
+  Moon,
+  HelpCircle,
+  LayoutGrid,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -23,6 +27,34 @@ export default function Navbar() {
   const pathname = usePathname();
   const [wishlistCount] = useState(0);
   const [cartCount] = useState(0);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  // Load saved theme on mount
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedTheme = localStorage.getItem("gcollection_theme") as "light" | "dark" | null;
+      if (savedTheme) {
+        setTheme(savedTheme);
+        if (savedTheme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      }
+    }
+  }, []);
+
+  const toggleTheme = (newTheme: "light" | "dark") => {
+    setTheme(newTheme);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("gcollection_theme", newTheme);
+      if (newTheme === "dark") {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    }
+  };
 
   // Close menu on route change
   useEffect(() => {
@@ -189,7 +221,7 @@ export default function Navbar() {
 
         {/* Luxury Atelier Drawer (Smoothly Slides from Right with Fluid Curve) */}
         <div
-          className={`fixed top-0 right-0 bottom-0 w-[84vw] max-w-[340px] bg-[#FAF5EE] rounded-l-[32px] border-l border-white/80 shadow-[-16px_0_50px_rgba(59,36,24,0.35)] flex flex-col justify-between p-6 z-10 overflow-y-auto transform transition-transform duration-400 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform ${
+          className={`fixed top-0 right-0 bottom-0 w-[84vw] max-w-[340px] bg-[#FAF5EE] dark:bg-[#20140D] text-[#3B2418] dark:text-[#FAF5EE] rounded-l-[32px] border-l border-white/80 dark:border-white/10 shadow-[-16px_0_50px_rgba(59,36,24,0.35)] flex flex-col justify-between p-6 z-10 overflow-y-auto transform transition-transform duration-400 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform ${
             mobileMenuOpen ? "translate-x-0 pointer-events-auto" : "translate-x-full pointer-events-none"
           }`}
         >
@@ -198,7 +230,7 @@ export default function Navbar() {
           <div className="flex flex-col">
             
             {/* Header Bar: Brand Logo & Frosted Close Button */}
-            <div className="flex items-center justify-between pb-5 border-b border-[#3B2418]/10">
+            <div className="flex items-center justify-between pb-5 border-b border-[#3B2418]/10 dark:border-white/10">
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
@@ -215,91 +247,79 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close menu"
-                className="w-10 h-10 rounded-full bg-white/80 hover:bg-white text-[#3B2418] border border-[#3B2418]/10 shadow-2xs flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95 touch-manipulation"
+                className="w-10 h-10 rounded-full bg-white/80 dark:bg-white/10 hover:bg-white text-[#3B2418] dark:text-[#FAF5EE] border border-[#3B2418]/10 dark:border-white/10 shadow-2xs flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95 touch-manipulation"
               >
                 <X className="w-5 h-5 pointer-events-none" />
               </button>
             </div>
 
-              {/* Directory Tagline */}
-              <div className="flex items-center justify-between pt-3 pb-2 text-[9px] font-mono uppercase tracking-[0.22em] text-[#3B2418]/50 font-semibold">
-                <span>DIRECTORY</span>
-                <span>EST. 2024</span>
-              </div>
+            {/* Menu Directory Tagline */}
+            <div className="flex items-center justify-between pt-3 pb-2 text-[9px] font-mono uppercase tracking-[0.22em] text-[#3B2418]/50 dark:text-[#FAF5EE]/50 font-semibold">
+              <span>MENU</span>
+              <span>ATELIER DIRECTORY</span>
+            </div>
 
-              {/* Elevated Editorial Navigation Links */}
-              <nav className="flex flex-col gap-1.5 pt-1">
-                {navLinks.map((link) => {
-                  const isActive =
-                    link.href === "/"
-                      ? pathname === "/"
-                      : pathname?.startsWith(link.href);
+            {/* Elevated Editorial Navigation Links: Contact Us, Categories, About Us, Help & Support */}
+            <nav className="flex flex-col gap-1.5 pt-1">
+              {/* 1. Contact Us */}
+              <Link
+                href="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`group relative flex items-center justify-between px-3.5 py-3 rounded-2xl transition-all duration-200 ${
+                  pathname === "/contact"
+                    ? "bg-[#3B2418] text-[#FAF5EE] shadow-[0_8px_20px_rgba(59,36,24,0.2)]"
+                    : "text-[#3B2418] dark:text-[#FAF5EE] hover:bg-white/80 dark:hover:bg-white/10 hover:translate-x-1"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#3B2418]/5 dark:bg-white/10 flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4 text-[#3B2418] dark:text-[#FAF5EE]" />
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
+                      Contact Us
+                    </span>
+                    <span className="text-[9.5px] mt-1 leading-none font-medium opacity-60">
+                      Concierge, WhatsApp & Care
+                    </span>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 opacity-40 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
 
-                  return (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`group relative flex items-center justify-between px-3.5 py-3 rounded-2xl transition-all duration-200 ${
-                        isActive
-                          ? "bg-[#3B2418] text-[#FAF5EE] shadow-[0_8px_20px_rgba(59,36,24,0.2)]"
-                          : "text-[#3B2418] hover:bg-white/80 hover:translate-x-1"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        {/* Number Index */}
-                        <span
-                          className={`font-mono text-[10px] font-semibold transition-colors ${
-                            isActive ? "text-[#8EC5FF]" : "text-[#3B2418]/35"
-                          }`}
-                        >
-                          {link.index}
-                        </span>
+              {/* 2. Categories */}
+              <div className="flex flex-col rounded-2xl bg-white/40 dark:bg-white/5 border border-[#3B2418]/5 dark:border-white/5 p-2.5">
+                <Link
+                  href="/shop"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-1 py-1 text-[#3B2418] dark:text-[#FAF5EE] group"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-[#8EC5FF]/20 flex items-center justify-center shrink-0">
+                      <LayoutGrid className="w-4 h-4 text-[#3B2418] dark:text-[#8EC5FF]" />
+                    </div>
+                    <div className="flex flex-col text-left">
+                      <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
+                        Categories
+                      </span>
+                      <span className="text-[9.5px] mt-1 leading-none font-medium opacity-60">
+                        Art, Stationery & DIY Essentials
+                      </span>
+                    </div>
+                  </div>
+                  <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#8EC5FF]/30 text-[#3B2418] dark:text-[#8EC5FF]">
+                    6 Collections
+                  </span>
+                </Link>
 
-                        <div className="flex flex-col text-left">
-                          <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
-                            {link.label}
-                          </span>
-                          <span
-                            className={`text-[9.5px] mt-1 leading-none font-medium ${
-                              isActive ? "text-[#FAF5EE]/70" : "text-[#3B2418]/50"
-                            }`}
-                          >
-                            {link.sub}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Right Tag / Chevron */}
-                      <div className="flex items-center gap-1.5">
-                        {link.tag && !isActive && (
-                          <span className="text-[8.5px] font-bold px-2 py-0.5 rounded-full bg-[#8EC5FF]/30 text-[#3B2418]">
-                            {link.tag}
-                          </span>
-                        )}
-                        <ChevronRight
-                          className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 ${
-                            isActive ? "text-[#8EC5FF]" : "text-[#3B2418]/30"
-                          }`}
-                        />
-                      </div>
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              {/* Quick Categories Strip */}
-              <div className="mt-5 pt-4 border-t border-[#3B2418]/10">
-                <span className="block text-[9px] font-mono uppercase tracking-[0.2em] text-[#3B2418]/50 font-bold mb-2.5">
-                  POPULAR CATEGORIES
-                </span>
-                <div className="flex flex-wrap gap-1.5">
+                {/* Category Chips */}
+                <div className="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-[#3B2418]/8 dark:border-white/8">
                   {quickCategories.map((cat) => (
                     <Link
                       key={cat.name}
                       href={cat.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="px-3 py-1.5 rounded-full bg-white/70 hover:bg-white border border-[#3B2418]/10 text-[10.5px] font-bold text-[#3B2418] hover:text-[#8EC5FF] transition-colors shadow-2xs"
+                      className="px-2.5 py-1 rounded-full bg-white/80 dark:bg-white/10 hover:bg-white text-[10px] font-bold text-[#3B2418] dark:text-[#FAF5EE] hover:text-[#8EC5FF] transition-colors shadow-2xs"
                     >
                       {cat.name}
                     </Link>
@@ -307,40 +327,116 @@ export default function Navbar() {
                 </div>
               </div>
 
+              {/* 3. About Us */}
+              <Link
+                href="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`group relative flex items-center justify-between px-3.5 py-3 rounded-2xl transition-all duration-200 ${
+                  pathname === "/about"
+                    ? "bg-[#3B2418] text-[#FAF5EE] shadow-[0_8px_20px_rgba(59,36,24,0.2)]"
+                    : "text-[#3B2418] dark:text-[#FAF5EE] hover:bg-white/80 dark:hover:bg-white/10 hover:translate-x-1"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#3B2418]/5 dark:bg-white/10 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4 h-4 text-[#3B2418] dark:text-[#FAF5EE]" />
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
+                      About Us
+                    </span>
+                    <span className="text-[9.5px] mt-1 leading-none font-medium opacity-60">
+                      Jaipur Craft Roots & Story
+                    </span>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 opacity-40 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+
+              {/* 4. Help and Support */}
+              <Link
+                href="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`group relative flex items-center justify-between px-3.5 py-3 rounded-2xl transition-all duration-200 ${
+                  pathname === "/contact#help"
+                    ? "bg-[#3B2418] text-[#FAF5EE] shadow-[0_8px_20px_rgba(59,36,24,0.2)]"
+                    : "text-[#3B2418] dark:text-[#FAF5EE] hover:bg-white/80 dark:hover:bg-white/10 hover:translate-x-1"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#3B2418]/5 dark:bg-white/10 flex items-center justify-center shrink-0">
+                    <HelpCircle className="w-4 h-4 text-[#3B2418] dark:text-[#FAF5EE]" />
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
+                      Help & Support
+                    </span>
+                    <span className="text-[9.5px] mt-1 leading-none font-medium opacity-60">
+                      Track Orders, Shipping & FAQs
+                    </span>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 opacity-40 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            </nav>
+          </div>
+
+          {/* Bottom Actions: 5. Dark & Light Mode Buttons + Hallmark */}
+          <div className="pt-4 mt-5 border-t border-[#3B2418]/10 dark:border-white/10 flex flex-col gap-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#3B2418]/50 dark:text-[#FAF5EE]/50 font-bold">
+                APPEARANCE
+              </span>
+              <span className="text-[9px] font-mono text-[#3B2418]/50 dark:text-[#FAF5EE]/50 uppercase">
+                {theme === "dark" ? "Dark Theme" : "Light Theme"}
+              </span>
             </div>
 
-            {/* Bottom Actions: Wishlist & Account Pills + Atelier Hallmark */}
-            <div className="pt-5 mt-6 border-t border-[#3B2418]/10 flex flex-col gap-3">
-              <div className="grid grid-cols-2 gap-2">
-                <Link
-                  href="/wishlist"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white text-[#3B2418] hover:bg-[#F2E8DA] transition-all text-xs font-bold border border-[#3B2418]/10 shadow-2xs group"
-                >
-                  <Heart className="w-4 h-4 text-[#3B2418] group-hover:scale-110 transition-transform" />
-                  <span>Wishlist</span>
-                </Link>
+            {/* 5. Dark and Light Mode Buttons */}
+            <div className="relative p-1 rounded-full bg-[#3B2418]/8 dark:bg-white/10 border border-[#3B2418]/10 dark:border-white/10 flex items-center">
+              <div
+                className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-[#3B2418] dark:bg-[#FAF5EE] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-events-none"
+                style={{
+                  transform: theme === "dark" ? "translateX(calc(100% + 4px))" : "translateX(2px)",
+                }}
+              />
 
-                <Link
-                  href="/account"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white text-[#3B2418] hover:bg-[#F2E8DA] transition-all text-xs font-bold border border-[#3B2418]/10 shadow-2xs group"
-                >
-                  <User className="w-4 h-4 text-[#3B2418] group-hover:scale-110 transition-transform" />
-                  <span>Account</span>
-                </Link>
-              </div>
+              <button
+                type="button"
+                onClick={() => toggleTheme("light")}
+                className={`relative z-10 flex-1 py-2 rounded-full flex items-center justify-center gap-1.5 text-xs font-bold transition-colors duration-200 cursor-pointer select-none active:scale-95 ${
+                  theme === "light"
+                    ? "text-[#FAF5EE]"
+                    : "text-[#3B2418]/70 hover:text-[#3B2418] dark:text-[#FAF5EE]/70"
+                }`}
+              >
+                <Sun className="w-3.5 h-3.5" />
+                <span>Light</span>
+              </button>
 
-              {/* Free Pan-India Delivery Ribbon */}
-              <div className="pt-1 text-center text-[10px] text-[#3B2418]/70 font-medium flex items-center justify-center gap-1.5">
-                <span className="text-[#8EC5FF]">&bull;</span>
-                <span>Free Pan-India Delivery on orders over ₹999</span>
-                <span className="text-[#8EC5FF]">&bull;</span>
-              </div>
+              <button
+                type="button"
+                onClick={() => toggleTheme("dark")}
+                className={`relative z-10 flex-1 py-2 rounded-full flex items-center justify-center gap-1.5 text-xs font-bold transition-colors duration-200 cursor-pointer select-none active:scale-95 ${
+                  theme === "dark"
+                    ? "text-[#180E09]"
+                    : "text-[#3B2418]/70 hover:text-[#3B2418] dark:text-[#FAF5EE]/70"
+                }`}
+              >
+                <Moon className="w-3.5 h-3.5" />
+                <span>Dark</span>
+              </button>
             </div>
 
+            {/* Free Pan-India Delivery Ribbon */}
+            <div className="pt-1 text-center text-[10px] text-[#3B2418]/65 dark:text-[#FAF5EE]/65 font-medium flex items-center justify-center gap-1.5">
+              <span className="text-[#8EC5FF]">&bull;</span>
+              <span>Free Pan-India Delivery over ₹999</span>
+              <span className="text-[#8EC5FF]">&bull;</span>
+            </div>
           </div>
         </div>
+      </div>
     </>
   );
 }

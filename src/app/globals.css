@@ -81,6 +81,18 @@
   --font-druk: 'Druk', Impact, 'Arial Black', sans-serif;
 }
 
+html.dark {
+  --color-brown: #FAF5EE;
+  --color-cream: #180E09;
+  --color-cream-light: #241710;
+  --color-baby-blue: #8EC5FF;
+  --color-baby-blue-hover: #7AB4F2;
+
+  --background: #180E09;
+  --foreground: #FAF5EE;
+  color-scheme: dark;
+}
+
 @theme inline {
   --color-brand-brown: var(--color-brown);
   --color-brand-cream: var(--color-cream);
