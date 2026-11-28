@@ -141,10 +141,14 @@ export default function Home() {
           </div>
         </div>
 
-        {/* The G Collection: Enlarged horizontally with bold luxury weight to match the logo */}
+        {/* The G Collection: Bold sans font matching the headline with brown box badge for 'G' */}
         <div className="mt-3.5 sm:mt-5 w-[96%] max-w-[420px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[820px] flex items-center justify-center animate-in fade-in duration-500">
-          <h1 className="font-luxury-brand text-xl sm:text-3xl md:text-4xl lg:text-[2.75rem] xl:text-[3.1rem] font-black uppercase tracking-[0.16em] sm:tracking-[0.24em] md:tracking-[0.28em] lg:tracking-[0.3em] text-[#3B2418] text-center w-full leading-none drop-shadow-sm">
-            THE <span className="text-[#8EC5FF] font-black drop-shadow-[0_2px_4px_rgba(59,36,24,0.15)]">G</span> COLLECTION
+          <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-black uppercase tracking-tight sm:tracking-normal md:tracking-wide text-[#3B2418] text-center w-full leading-none drop-shadow-2xs flex items-center justify-center flex-wrap gap-1.5 sm:gap-2">
+            <span>THE</span>
+            <span className="inline-flex items-center justify-center bg-[#3B2418] text-[#FAF5EE] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-sm transform -rotate-1">
+              G
+            </span>
+            <span>COLLECTION</span>
           </h1>
         </div>
 
