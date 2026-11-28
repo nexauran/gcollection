@@ -24,7 +24,18 @@ import {
   Search,
   Grid,
   ChevronRight,
-  ExternalLink
+  ExternalLink,
+  Home,
+  Package,
+  Bookmark,
+  Plus,
+  MessageCircle,
+  Smartphone,
+  Maximize2,
+  Minimize2,
+  Filter,
+  CheckCircle2,
+  Gift
 } from "lucide-react";
 
 export default function ExperimentPage() {
@@ -43,6 +54,27 @@ export default function ExperimentPage() {
   const [t3Open, setT3Open] = useState(false);
   const [t4Open, setT4Open] = useState(false);
   const [t5Open, setT5Open] = useState(false);
+
+  // Mobile Bottom Nav Experiment States
+  const [pinnedNav, setPinnedNav] = useState<number | null>(null);
+  const [activeNavTabs, setActiveNavTabs] = useState<Record<number, string>>({
+    1: "home",
+    2: "home",
+    3: "home",
+    4: "home",
+    5: "home",
+    6: "home",
+    7: "home",
+    8: "home",
+    9: "home",
+    10: "home",
+  });
+
+  const [nav10Expanded, setNav10Expanded] = useState(false);
+
+  const handleTabClick = (navId: number, tabKey: string) => {
+    setActiveNavTabs(prev => ({ ...prev, [navId]: tabKey }));
+  };
 
   const copyCode = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
@@ -106,7 +138,7 @@ export default function ExperimentPage() {
       </div>
 
       {/* Main Content Stage */}
-      <main className="relative z-10 flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 pt-28 sm:pt-36 pb-20">
+      <main className="relative z-10 flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 pt-28 sm:pt-36 pb-32">
         
         {/* Header Tag & Title */}
         <div className="text-center mb-10 sm:mb-14">
@@ -118,18 +150,703 @@ export default function ExperimentPage() {
             Brand & Design Playground
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#3B2418]/70 max-w-lg mx-auto">
-            Test and preview typography, hamburger menus, navigation drawer patterns, and component variations in real time.
+            Test and preview typography, 10 mobile bottom navigation bars, hamburger menus, and color palettes live.
           </p>
         </div>
 
         {/* =========================================================================
-            SECTION 1: HAMBURGER MENUS & DRAWER PATTERNS (NEW)
+            SECTION 1: 10 MOBILE BOTTOM NAVIGATION BARS (NEW)
         ========================================================================= */}
         <section className="bg-white/75 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-white/80 shadow-[0_12px_40px_rgba(59,36,24,0.06)] mb-10">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#3B2418]/10 mb-6">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-[#3B2418] text-[#FAF5EE] flex items-center justify-center font-bold text-sm">
                 01
+              </div>
+              <div>
+                <h2 className="font-black text-lg sm:text-xl uppercase tracking-tight text-[#3B2418]">
+                  10 Mobile Bottom Navigation Bars
+                </h2>
+                <p className="text-xs text-[#3B2418]/60">
+                  Interactive mobile-first navigation docks. Click tabs to test active states, or click &ldquo;Pin to Screen&rdquo; to test at the actual bottom of your viewport!
+                </p>
+              </div>
+            </div>
+
+            {pinnedNav !== null && (
+              <button
+                onClick={() => setPinnedNav(null)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#3B2418] text-[#FAF5EE] text-xs font-mono font-bold uppercase tracking-wider shadow-sm hover:bg-rose-700 transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Unpin Bar #{pinnedNav}</span>
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            {/* -------------------------------------------------------------
+                NAV 01: Floating Glassmorphism Island Pill
+            ------------------------------------------------------------- */}
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#3B2418] text-[#FAF5EE] uppercase">
+                      NAV 01
+                    </span>
+                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Floating Glass Island</h3>
+                  </div>
+                  <button
+                    onClick={() => setPinnedNav(pinnedNav === 1 ? null : 1)}
+                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                  >
+                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 1 ? "Unpin" : "Pin to Screen"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#3B2418]/65 mb-4">
+                  Elevated floating pill with frosted blur, rounded edges, and warm tactile shadows.
+                </p>
+              </div>
+
+              {/* Live Interactive Dock */}
+              <div className="py-3 px-2 flex justify-center">
+                <nav className="w-full max-w-sm rounded-full bg-white/90 backdrop-blur-xl border border-white/80 shadow-[0_10px_30px_rgba(59,36,24,0.12)] p-1.5 flex items-center justify-between">
+                  {[
+                    { id: "home", label: "Home", icon: Home },
+                    { id: "shop", label: "Shop", icon: ShoppingBag },
+                    { id: "orders", label: "Orders", icon: Package },
+                    { id: "wishlist", label: "Saved", icon: Heart },
+                    { id: "account", label: "Account", icon: User },
+                  ].map((tab) => {
+                    const Icon = tab.icon;
+                    const isActive = activeNavTabs[1] === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => handleTabClick(1, tab.id)}
+                        className={`flex flex-col items-center justify-center py-2 px-3 rounded-full transition-all duration-200 cursor-pointer ${
+                          isActive 
+                            ? "bg-[#3B2418] text-[#FAF5EE] shadow-sm scale-105" 
+                            : "text-[#3B2418]/60 hover:text-[#3B2418]"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                        <span className="text-[9px] font-bold mt-0.5">{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+            </div>
+
+            {/* -------------------------------------------------------------
+                NAV 02: Center Raised Action "Craft" Dock
+            ------------------------------------------------------------- */}
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#8EC5FF] text-[#3B2418] uppercase">
+                      NAV 02
+                    </span>
+                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Center Raised Action Dock</h3>
+                  </div>
+                  <button
+                    onClick={() => setPinnedNav(pinnedNav === 2 ? null : 2)}
+                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                  >
+                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 2 ? "Unpin" : "Pin to Screen"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#3B2418]/65 mb-4">
+                  Elevated center brand badge with golden/blue ring halo, flanked by 4 standard navigation tabs.
+                </p>
+              </div>
+
+              {/* Live Interactive Dock */}
+              <div className="py-3 px-2 flex justify-center">
+                <nav className="w-full max-w-sm rounded-2xl bg-white border border-[#3B2418]/12 shadow-md px-3 py-2 flex items-center justify-between relative">
+                  <button
+                    onClick={() => handleTabClick(2, "home")}
+                    className={`flex flex-col items-center justify-center py-1 px-2.5 transition-colors ${activeNavTabs[2] === "home" ? "text-[#3B2418] font-black" : "text-[#3B2418]/50"}`}
+                  >
+                    <Home className="w-4 h-4" />
+                    <span className="text-[9px] mt-0.5">Home</span>
+                  </button>
+
+                  <button
+                    onClick={() => handleTabClick(2, "explore")}
+                    className={`flex flex-col items-center justify-center py-1 px-2.5 transition-colors ${activeNavTabs[2] === "explore" ? "text-[#3B2418] font-black" : "text-[#3B2418]/50"}`}
+                  >
+                    <Compass className="w-4 h-4" />
+                    <span className="text-[9px] mt-0.5">Explore</span>
+                  </button>
+
+                  {/* Elevated Center Button */}
+                  <div className="relative -top-5 flex flex-col items-center">
+                    <button
+                      onClick={() => handleTabClick(2, "center")}
+                      className={`w-12 h-12 rounded-full bg-[#3B2418] text-[#8EC5FF] flex items-center justify-center shadow-lg ring-4 ring-[#FAF5EE] hover:scale-110 active:scale-95 transition-transform cursor-pointer ${
+                        activeNavTabs[2] === "center" ? "ring-[#8EC5FF]" : ""
+                      }`}
+                    >
+                      <ShoppingBag className="w-5 h-5 text-[#8EC5FF]" />
+                    </button>
+                    <span className="text-[9px] font-black uppercase text-[#3B2418] mt-1">Cart</span>
+                  </div>
+
+                  <button
+                    onClick={() => handleTabClick(2, "saved")}
+                    className={`flex flex-col items-center justify-center py-1 px-2.5 transition-colors ${activeNavTabs[2] === "saved" ? "text-[#3B2418] font-black" : "text-[#3B2418]/50"}`}
+                  >
+                    <Heart className="w-4 h-4" />
+                    <span className="text-[9px] mt-0.5">Saved</span>
+                  </button>
+
+                  <button
+                    onClick={() => handleTabClick(2, "user")}
+                    className={`flex flex-col items-center justify-center py-1 px-2.5 transition-colors ${activeNavTabs[2] === "user" ? "text-[#3B2418] font-black" : "text-[#3B2418]/50"}`}
+                  >
+                    <User className="w-4 h-4" />
+                    <span className="text-[9px] mt-0.5">Profile</span>
+                  </button>
+                </nav>
+              </div>
+            </div>
+
+            {/* -------------------------------------------------------------
+                NAV 03: Editorial Minimalist Dot & Line Indicator
+            ------------------------------------------------------------- */}
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#C88A4B] text-white uppercase">
+                      NAV 03
+                    </span>
+                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Editorial Minimal Dot & Line</h3>
+                  </div>
+                  <button
+                    onClick={() => setPinnedNav(pinnedNav === 3 ? null : 3)}
+                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                  >
+                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 3 ? "Unpin" : "Pin to Screen"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#3B2418]/65 mb-4">
+                  High-fashion editorial layout (Celine / Aesop style) with delicate dot and baseline highlights.
+                </p>
+              </div>
+
+              {/* Live Interactive Dock */}
+              <div className="py-3 px-2 flex justify-center">
+                <nav className="w-full max-w-sm bg-white rounded-xl border border-[#3B2418]/15 shadow-xs py-2 px-3 flex items-center justify-around">
+                  {[
+                    { id: "home", label: "INDEX" },
+                    { id: "shop", label: "CATALOG" },
+                    { id: "bag", label: "BAG (2)" },
+                    { id: "orders", label: "TRACK" },
+                  ].map((tab) => {
+                    const isActive = activeNavTabs[3] === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => handleTabClick(3, tab.id)}
+                        className="flex flex-col items-center justify-center py-1.5 px-3 relative cursor-pointer"
+                      >
+                        <span className={`text-[10px] font-mono tracking-widest uppercase transition-colors ${
+                          isActive ? "text-[#3B2418] font-black" : "text-[#3B2418]/45 hover:text-[#3B2418]"
+                        }`}>
+                          {tab.label}
+                        </span>
+                        <span className={`w-1.5 h-1.5 rounded-full mt-1 transition-all ${
+                          isActive ? "bg-[#8EC5FF] scale-100" : "bg-transparent scale-0"
+                        }`} />
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+            </div>
+
+            {/* -------------------------------------------------------------
+                NAV 04: Dynamic Sliding Capsule (Text + Icon Expansion)
+            ------------------------------------------------------------- */}
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-800 text-white uppercase">
+                      NAV 04
+                    </span>
+                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Dynamic Capsule Expansion</h3>
+                  </div>
+                  <button
+                    onClick={() => setPinnedNav(pinnedNav === 4 ? null : 4)}
+                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                  >
+                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 4 ? "Unpin" : "Pin to Screen"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#3B2418]/65 mb-4">
+                  Active item expands to display icon + text label in an espresso pill, while inactives stay compact.
+                </p>
+              </div>
+
+              {/* Live Interactive Dock */}
+              <div className="py-3 px-2 flex justify-center">
+                <nav className="w-full max-w-sm rounded-2xl bg-white border border-[#3B2418]/12 shadow-sm p-1.5 flex items-center justify-between">
+                  {[
+                    { id: "home", label: "Home", icon: Home },
+                    { id: "shop", label: "Shop", icon: ShoppingBag },
+                    { id: "saved", label: "Saved", icon: Heart },
+                    { id: "user", label: "Account", icon: User },
+                  ].map((tab) => {
+                    const Icon = tab.icon;
+                    const isActive = activeNavTabs[4] === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => handleTabClick(4, tab.id)}
+                        className={`flex items-center gap-1.5 py-2 px-3 rounded-xl transition-all duration-300 cursor-pointer ${
+                          isActive 
+                            ? "bg-[#3B2418] text-[#FAF5EE] shadow-xs px-4" 
+                            : "text-[#3B2418]/50 hover:text-[#3B2418]"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                        {isActive && (
+                          <span className="text-[11px] font-bold whitespace-nowrap animate-in fade-in duration-200">
+                            {tab.label}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+            </div>
+
+            {/* -------------------------------------------------------------
+                NAV 05: Concierge Search & Quick Bag Dock
+            ------------------------------------------------------------- */}
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#3B2418] text-[#FAF5EE] uppercase">
+                      NAV 05
+                    </span>
+                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Concierge Search Dock</h3>
+                  </div>
+                  <button
+                    onClick={() => setPinnedNav(pinnedNav === 5 ? null : 5)}
+                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                  >
+                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 5 ? "Unpin" : "Pin to Screen"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#3B2418]/65 mb-4">
+                  Built-in micro search pill right inside the bottom bar with instant cart total.
+                </p>
+              </div>
+
+              {/* Live Interactive Dock */}
+              <div className="py-3 px-2 flex justify-center">
+                <nav className="w-full max-w-sm rounded-full bg-white/95 backdrop-blur-xl border border-[#3B2418]/15 shadow-md p-1.5 flex items-center justify-between gap-1">
+                  <button
+                    onClick={() => handleTabClick(5, "home")}
+                    className={`p-2.5 rounded-full transition-colors ${activeNavTabs[5] === "home" ? "bg-[#3B2418] text-white" : "text-[#3B2418]/60"}`}
+                  >
+                    <Home className="w-4 h-4" />
+                  </button>
+
+                  <div className="flex-1 px-3 py-1.5 rounded-full bg-[#FAF5EE] border border-[#3B2418]/10 flex items-center gap-2 text-xs text-[#3B2418]/50">
+                    <Search className="w-3.5 h-3.5 text-[#3B2418]/40" />
+                    <span className="text-[10px] truncate">Search crafts...</span>
+                  </div>
+
+                  <button
+                    onClick={() => handleTabClick(5, "bag")}
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full font-bold text-xs transition-colors ${
+                      activeNavTabs[5] === "bag" ? "bg-[#3B2418] text-[#FAF5EE]" : "bg-[#8EC5FF] text-[#3B2418]"
+                    }`}
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    <span className="text-[10px] font-mono">₹1,299</span>
+                  </button>
+                </nav>
+              </div>
+            </div>
+
+            {/* -------------------------------------------------------------
+                NAV 06: Espresso Obsidian Night Dock
+            ------------------------------------------------------------- */}
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#3B2418] text-[#8EC5FF] uppercase">
+                      NAV 06
+                    </span>
+                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Espresso Obsidian Night Dock</h3>
+                  </div>
+                  <button
+                    onClick={() => setPinnedNav(pinnedNav === 6 ? null : 6)}
+                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                  >
+                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 6 ? "Unpin" : "Pin to Screen"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#3B2418]/65 mb-4">
+                  High-contrast deep brown dock with electric baby blue glow and celestial star indicators.
+                </p>
+              </div>
+
+              {/* Live Interactive Dock */}
+              <div className="py-3 px-2 flex justify-center">
+                <nav className="w-full max-w-sm rounded-2xl bg-[#3B2418] text-[#FAF5EE] shadow-[0_12px_36px_rgba(59,36,24,0.3)] p-2 flex items-center justify-around border border-[#3B2418]">
+                  {[
+                    { id: "home", label: "Atelier", icon: Home },
+                    { id: "shop", label: "Shop", icon: ShoppingBag },
+                    { id: "orders", label: "Orders", icon: Package },
+                    { id: "bag", label: "Bag", icon: Heart },
+                  ].map((tab) => {
+                    const Icon = tab.icon;
+                    const isActive = activeNavTabs[6] === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => handleTabClick(6, tab.id)}
+                        className={`flex flex-col items-center justify-center py-1.5 px-3 relative transition-all ${
+                          isActive ? "text-[#8EC5FF] scale-105" : "text-[#FAF5EE]/50 hover:text-[#FAF5EE]"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                        <span className="text-[9px] font-mono tracking-wider uppercase mt-1">{tab.label}</span>
+                        {isActive && (
+                          <span className="absolute -top-1 text-[8px] text-[#8EC5FF]">✦</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+            </div>
+
+            {/* -------------------------------------------------------------
+                NAV 07: Brutalist Druk Wide Typography Bar
+            ------------------------------------------------------------- */}
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-zinc-800 text-white uppercase">
+                      NAV 07
+                    </span>
+                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Druk Wide Brutalist Bar</h3>
+                  </div>
+                  <button
+                    onClick={() => setPinnedNav(pinnedNav === 7 ? null : 7)}
+                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                  >
+                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 7 ? "Unpin" : "Pin to Screen"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#3B2418]/65 mb-4">
+                  Text-dominant streetwear-luxury bar utilizing the official Druk Wide font family.
+                </p>
+              </div>
+
+              {/* Live Interactive Dock */}
+              <div className="py-3 px-2 flex justify-center">
+                <nav className="w-full max-w-sm rounded-xl bg-white border-2 border-[#3B2418] p-1 grid grid-cols-4 gap-1 shadow-sm font-druk-wide">
+                  {[
+                    { id: "home", label: "HOME" },
+                    { id: "shop", label: "SHOP" },
+                    { id: "cart", label: "CART" },
+                    { id: "menu", label: "MORE" },
+                  ].map((tab) => {
+                    const isActive = activeNavTabs[7] === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => handleTabClick(7, tab.id)}
+                        className={`py-2 text-[10px] sm:text-[11px] transition-colors rounded-sm ${
+                          isActive 
+                            ? "bg-[#3B2418] text-[#8EC5FF]" 
+                            : "text-[#3B2418] hover:bg-[#3B2418]/10"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+            </div>
+
+            {/* -------------------------------------------------------------
+                NAV 08: Split Dual Capsule Pods
+            ------------------------------------------------------------- */}
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-700 text-white uppercase">
+                      NAV 08
+                    </span>
+                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Split Dual Capsule Pods</h3>
+                  </div>
+                  <button
+                    onClick={() => setPinnedNav(pinnedNav === 8 ? null : 8)}
+                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                  >
+                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 8 ? "Unpin" : "Pin to Screen"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#3B2418]/65 mb-4">
+                  Two disconnected floating islands: Left pod for navigation, right pod for quick cart access.
+                </p>
+              </div>
+
+              {/* Live Interactive Dock */}
+              <div className="py-3 px-2 flex justify-center">
+                <div className="w-full max-w-sm flex items-center justify-between gap-3">
+                  {/* Left Navigation Pod */}
+                  <div className="flex-1 rounded-full bg-white/95 backdrop-blur-xl border border-[#3B2418]/15 shadow-sm p-1.5 flex items-center justify-around">
+                    <button
+                      onClick={() => handleTabClick(8, "home")}
+                      className={`p-2 rounded-full ${activeNavTabs[8] === "home" ? "bg-[#3B2418] text-[#FAF5EE]" : "text-[#3B2418]/60"}`}
+                    >
+                      <Home className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => handleTabClick(8, "search")}
+                      className={`p-2 rounded-full ${activeNavTabs[8] === "search" ? "bg-[#3B2418] text-[#FAF5EE]" : "text-[#3B2418]/60"}`}
+                    >
+                      <Search className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => handleTabClick(8, "heart")}
+                      className={`p-2 rounded-full ${activeNavTabs[8] === "heart" ? "bg-[#3B2418] text-[#FAF5EE]" : "text-[#3B2418]/60"}`}
+                    >
+                      <Heart className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {/* Right Cart Pod */}
+                  <button
+                    onClick={() => handleTabClick(8, "cart")}
+                    className={`px-4 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-sm transition-transform active:scale-95 ${
+                      activeNavTabs[8] === "cart" ? "bg-[#8EC5FF] text-[#3B2418]" : "bg-[#3B2418] text-[#FAF5EE]"
+                    }`}
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    <span className="text-[10px] font-mono">BAG (2)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* -------------------------------------------------------------
+                NAV 09: Architectural Drafting & Astrolabe Bar
+            ------------------------------------------------------------- */}
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#C88A4B] text-white uppercase">
+                      NAV 09
+                    </span>
+                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Architectural Astrolabe Bar</h3>
+                  </div>
+                  <button
+                    onClick={() => setPinnedNav(pinnedNav === 9 ? null : 9)}
+                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                  >
+                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 9 ? "Unpin" : "Pin to Screen"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#3B2418]/65 mb-4">
+                  Dashed drafting guidelines, corner folio registration marks, and spinning Jaipur astrolabe.
+                </p>
+              </div>
+
+              {/* Live Interactive Dock */}
+              <div className="py-3 px-2 flex justify-center">
+                <nav className="w-full max-w-sm bg-white rounded-xl border border-[#3B2418]/20 shadow-sm p-2 flex items-center justify-between relative overflow-hidden">
+                  <div className="absolute top-0 inset-x-0 h-0.5 border-t border-dashed border-[#C88A4B]/40" />
+
+                  <button
+                    onClick={() => handleTabClick(9, "home")}
+                    className={`flex flex-col items-center justify-center px-3 py-1 font-mono text-[9px] ${
+                      activeNavTabs[9] === "home" ? "text-[#3B2418] font-bold" : "text-[#3B2418]/40"
+                    }`}
+                  >
+                    <span>+ 01</span>
+                    <span className="font-bold uppercase tracking-wider">HOME</span>
+                  </button>
+
+                  <button
+                    onClick={() => handleTabClick(9, "shop")}
+                    className={`flex flex-col items-center justify-center px-3 py-1 font-mono text-[9px] ${
+                      activeNavTabs[9] === "shop" ? "text-[#3B2418] font-bold" : "text-[#3B2418]/40"
+                    }`}
+                  >
+                    <span>+ 02</span>
+                    <span className="font-bold uppercase tracking-wider">SHOP</span>
+                  </button>
+
+                  {/* Center Compass */}
+                  <button
+                    onClick={() => handleTabClick(9, "compass")}
+                    className="w-9 h-9 rounded-full bg-[#FAF5EE] border border-[#C88A4B]/30 flex items-center justify-center text-[#3B2418] group"
+                  >
+                    <Compass className="w-4 h-4 text-[#C88A4B] group-hover:rotate-45 transition-transform" />
+                  </button>
+
+                  <button
+                    onClick={() => handleTabClick(9, "archive")}
+                    className={`flex flex-col items-center justify-center px-3 py-1 font-mono text-[9px] ${
+                      activeNavTabs[9] === "archive" ? "text-[#3B2418] font-bold" : "text-[#3B2418]/40"
+                    }`}
+                  >
+                    <span>+ 03</span>
+                    <span className="font-bold uppercase tracking-wider">ORDER</span>
+                  </button>
+
+                  <button
+                    onClick={() => handleTabClick(9, "bag")}
+                    className={`flex flex-col items-center justify-center px-3 py-1 font-mono text-[9px] ${
+                      activeNavTabs[9] === "bag" ? "text-[#3B2418] font-bold" : "text-[#3B2418]/40"
+                    }`}
+                  >
+                    <span>+ 04</span>
+                    <span className="font-bold uppercase tracking-wider">CART</span>
+                  </button>
+                </nav>
+              </div>
+            </div>
+
+            {/* -------------------------------------------------------------
+                NAV 10: Radial Expandable Quick-Fan Menu
+            ------------------------------------------------------------- */}
+            <div className="p-5 rounded-2xl bg-[#FAF5EE] border border-[#3B2418]/12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-purple-700 text-white uppercase">
+                      NAV 10
+                    </span>
+                    <h3 className="font-bold text-xs uppercase text-[#3B2418]">Radial Expandable Action Dock</h3>
+                  </div>
+                  <button
+                    onClick={() => setPinnedNav(pinnedNav === 10 ? null : 10)}
+                    className="text-[10px] font-mono font-bold uppercase text-[#3B2418]/70 hover:text-[#3B2418] flex items-center gap-1"
+                  >
+                    <Smartphone className="w-3 h-3 text-[#8EC5FF]" />
+                    <span>{pinnedNav === 10 ? "Unpin" : "Pin to Screen"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#3B2418]/65 mb-4">
+                  Center &ldquo;+&rdquo; button triggers a floating radial popover with instant actions (WhatsApp, Gift box, Track, Search).
+                </p>
+              </div>
+
+              {/* Live Interactive Dock */}
+              <div className="py-3 px-2 flex justify-center relative">
+                {nav10Expanded && (
+                  <div className="absolute -top-16 inset-x-8 bg-white/95 backdrop-blur-xl border border-[#3B2418]/15 rounded-2xl p-2.5 shadow-xl flex items-center justify-around animate-in zoom-in-95 duration-200 z-20">
+                    <button className="flex flex-col items-center p-1 hover:text-[#8EC5FF]">
+                      <Gift className="w-4 h-4 text-[#C88A4B]" />
+                      <span className="text-[8px] font-bold mt-1">Gift Box</span>
+                    </button>
+                    <button className="flex flex-col items-center p-1 hover:text-[#8EC5FF]">
+                      <Package className="w-4 h-4 text-[#3B2418]" />
+                      <span className="text-[8px] font-bold mt-1">Track</span>
+                    </button>
+                    <button className="flex flex-col items-center p-1 hover:text-[#8EC5FF]">
+                      <MessageCircle className="w-4 h-4 text-emerald-600" />
+                      <span className="text-[8px] font-bold mt-1">WhatsApp</span>
+                    </button>
+                    <button className="flex flex-col items-center p-1 hover:text-[#8EC5FF]">
+                      <Search className="w-4 h-4 text-[#8EC5FF]" />
+                      <span className="text-[8px] font-bold mt-1">Search</span>
+                    </button>
+                  </div>
+                )}
+
+                <nav className="w-full max-w-sm rounded-2xl bg-white border border-[#3B2418]/12 shadow-sm px-3 py-2 flex items-center justify-between relative">
+                  <button
+                    onClick={() => handleTabClick(10, "home")}
+                    className={`flex flex-col items-center p-1 ${activeNavTabs[10] === "home" ? "text-[#3B2418] font-black" : "text-[#3B2418]/50"}`}
+                  >
+                    <Home className="w-4 h-4" />
+                    <span className="text-[9px]">Home</span>
+                  </button>
+
+                  <button
+                    onClick={() => handleTabClick(10, "shop")}
+                    className={`flex flex-col items-center p-1 ${activeNavTabs[10] === "shop" ? "text-[#3B2418] font-black" : "text-[#3B2418]/50"}`}
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    <span className="text-[9px]">Shop</span>
+                  </button>
+
+                  {/* Toggle Radial Fan */}
+                  <button
+                    onClick={() => setNav10Expanded(!nav10Expanded)}
+                    className={`w-10 h-10 rounded-full flex items-center justify-center transition-transform ${
+                      nav10Expanded 
+                        ? "bg-[#8EC5FF] text-[#3B2418] rotate-45" 
+                        : "bg-[#3B2418] text-[#FAF5EE]"
+                    } shadow-md`}
+                  >
+                    <Plus className="w-5 h-5" />
+                  </button>
+
+                  <button
+                    onClick={() => handleTabClick(10, "saved")}
+                    className={`flex flex-col items-center p-1 ${activeNavTabs[10] === "saved" ? "text-[#3B2418] font-black" : "text-[#3B2418]/50"}`}
+                  >
+                    <Heart className="w-4 h-4" />
+                    <span className="text-[9px]">Saved</span>
+                  </button>
+
+                  <button
+                    onClick={() => handleTabClick(10, "account")}
+                    className={`flex flex-col items-center p-1 ${activeNavTabs[10] === "account" ? "text-[#3B2418] font-black" : "text-[#3B2418]/50"}`}
+                  >
+                    <User className="w-4 h-4" />
+                    <span className="text-[9px]">You</span>
+                  </button>
+                </nav>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        {/* =========================================================================
+            SECTION 2: HAMBURGER MENUS & DRAWER PATTERNS
+        ========================================================================= */}
+        <section className="bg-white/75 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-white/80 shadow-[0_12px_40px_rgba(59,36,24,0.06)] mb-10">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#3B2418]/10 mb-6">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-[#3B2418] text-[#FAF5EE] flex items-center justify-center font-bold text-sm">
+                02
               </div>
               <div>
                 <h2 className="font-black text-lg sm:text-xl uppercase tracking-tight text-[#3B2418]">
@@ -409,13 +1126,13 @@ export default function ExperimentPage() {
         </section>
 
         {/* =========================================================================
-            SECTION 2: "THE G COLLECTION" LIVE EXPERIMENT LAB
+            SECTION 3: "THE G COLLECTION" LIVE EXPERIMENT LAB
         ========================================================================= */}
         <section className="bg-white/75 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-white/80 shadow-[0_12px_40px_rgba(59,36,24,0.06)] mb-10">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#3B2418]/10 mb-6">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-[#3B2418] text-[#FAF5EE] flex items-center justify-center font-bold text-sm">
-                02
+                03
               </div>
               <div>
                 <h2 className="font-black text-lg sm:text-xl uppercase tracking-tight text-[#3B2418]">
@@ -541,12 +1258,12 @@ export default function ExperimentPage() {
         </section>
 
         {/* =========================================================================
-            SECTION 3: BRAND COLOR SWATCH LABORATORY
+            SECTION 4: BRAND COLOR SWATCH LABORATORY
         ========================================================================= */}
         <section className="bg-white/75 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-white/80 shadow-[0_12px_40px_rgba(59,36,24,0.06)] mb-10">
           <div className="flex items-center gap-2.5 pb-6 border-b border-[#3B2418]/10 mb-6">
             <div className="w-9 h-9 rounded-xl bg-[#3B2418] text-[#FAF5EE] flex items-center justify-center font-bold text-sm">
-              03
+              04
             </div>
             <div>
               <h2 className="font-black text-lg sm:text-xl uppercase tracking-tight text-[#3B2418]">
@@ -599,6 +1316,114 @@ export default function ExperimentPage() {
         </div>
 
       </main>
+
+      {/* =========================================================================
+          PINNED MOBILE BOTTOM NAV SIMULATOR (DOCKS TO BOTTOM OF SCREEN)
+      ========================================================================= */}
+      {pinnedNav !== null && (
+        <div className="fixed bottom-0 left-0 right-0 z-50 p-4 pointer-events-none flex justify-center animate-in slide-in-from-bottom duration-300">
+          <div className="pointer-events-auto w-full max-w-md">
+            {/* Nav 1 Pinned */}
+            {pinnedNav === 1 && (
+              <nav className="w-full rounded-full bg-white/95 backdrop-blur-2xl border border-white/80 shadow-[0_12px_40px_rgba(59,36,24,0.22)] p-2 flex items-center justify-between">
+                {[
+                  { id: "home", label: "Home", icon: Home },
+                  { id: "shop", label: "Shop", icon: ShoppingBag },
+                  { id: "orders", label: "Orders", icon: Package },
+                  { id: "wishlist", label: "Saved", icon: Heart },
+                  { id: "account", label: "Account", icon: User },
+                ].map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activeNavTabs[1] === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => handleTabClick(1, tab.id)}
+                      className={`flex flex-col items-center justify-center py-2 px-3 rounded-full transition-all duration-200 cursor-pointer ${
+                        isActive ? "bg-[#3B2418] text-[#FAF5EE] shadow-sm scale-105" : "text-[#3B2418]/60 hover:text-[#3B2418]"
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span className="text-[9px] font-bold mt-0.5">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            )}
+
+            {/* Nav 2 Pinned */}
+            {pinnedNav === 2 && (
+              <nav className="w-full rounded-2xl bg-white border border-[#3B2418]/15 shadow-2xl px-3 py-2 flex items-center justify-between relative">
+                <button onClick={() => handleTabClick(2, "home")} className="flex flex-col items-center p-1">
+                  <Home className={`w-4 h-4 ${activeNavTabs[2] === "home" ? "text-[#3B2418]" : "text-[#3B2418]/50"}`} />
+                  <span className="text-[9px] mt-0.5">Home</span>
+                </button>
+                <button onClick={() => handleTabClick(2, "explore")} className="flex flex-col items-center p-1">
+                  <Compass className={`w-4 h-4 ${activeNavTabs[2] === "explore" ? "text-[#3B2418]" : "text-[#3B2418]/50"}`} />
+                  <span className="text-[9px] mt-0.5">Explore</span>
+                </button>
+                <div className="relative -top-5 flex flex-col items-center">
+                  <button onClick={() => handleTabClick(2, "center")} className="w-12 h-12 rounded-full bg-[#3B2418] text-[#8EC5FF] flex items-center justify-center shadow-lg ring-4 ring-white">
+                    <ShoppingBag className="w-5 h-5 text-[#8EC5FF]" />
+                  </button>
+                  <span className="text-[9px] font-black uppercase text-[#3B2418] mt-1">Cart</span>
+                </div>
+                <button onClick={() => handleTabClick(2, "saved")} className="flex flex-col items-center p-1">
+                  <Heart className={`w-4 h-4 ${activeNavTabs[2] === "saved" ? "text-[#3B2418]" : "text-[#3B2418]/50"}`} />
+                  <span className="text-[9px] mt-0.5">Saved</span>
+                </button>
+                <button onClick={() => handleTabClick(2, "user")} className="flex flex-col items-center p-1">
+                  <User className={`w-4 h-4 ${activeNavTabs[2] === "user" ? "text-[#3B2418]" : "text-[#3B2418]/50"}`} />
+                  <span className="text-[9px] mt-0.5">Profile</span>
+                </button>
+              </nav>
+            )}
+
+            {/* Nav 6 Pinned */}
+            {pinnedNav === 6 && (
+              <nav className="w-full rounded-2xl bg-[#3B2418] text-[#FAF5EE] shadow-[0_12px_40px_rgba(59,36,24,0.4)] p-2.5 flex items-center justify-around border border-[#3B2418]">
+                {[
+                  { id: "home", label: "Atelier", icon: Home },
+                  { id: "shop", label: "Shop", icon: ShoppingBag },
+                  { id: "orders", label: "Orders", icon: Package },
+                  { id: "bag", label: "Bag", icon: Heart },
+                ].map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activeNavTabs[6] === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => handleTabClick(6, tab.id)}
+                      className={`flex flex-col items-center justify-center py-1.5 px-3 relative transition-all ${
+                        isActive ? "text-[#8EC5FF] scale-105" : "text-[#FAF5EE]/50"
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span className="text-[9px] font-mono tracking-wider uppercase mt-1">{tab.label}</span>
+                      {isActive && <span className="absolute -top-1 text-[8px] text-[#8EC5FF]">✦</span>}
+                    </button>
+                  );
+                })}
+              </nav>
+            )}
+
+            {/* Other Pinned fallback message */}
+            {[3, 4, 5, 7, 8, 9, 10].includes(pinnedNav) && (
+              <div className="bg-white/95 backdrop-blur-xl border border-[#3B2418]/15 rounded-2xl p-3 shadow-2xl flex items-center justify-between">
+                <span className="text-xs font-mono font-bold text-[#3B2418]">
+                  Nav #{pinnedNav} Active &bull; Test on the gallery cards above
+                </span>
+                <button
+                  onClick={() => setPinnedNav(null)}
+                  className="px-3 py-1 rounded-full bg-[#3B2418] text-white text-[10px] font-bold"
+                >
+                  Close
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* =========================================================================
           LIVE DRAWER EXPERIMENT 1: LUXURY EDITORIAL RIGHT DRAWER (STYLE 1)
@@ -678,7 +1503,7 @@ export default function ExperimentPage() {
           </div>
 
           <div className="my-auto py-8 text-center max-w-xl mx-auto space-y-4">
-            {["HOME", "COLLECTION", "ARCHIVE ORDER", "ATELIER STORY", "CONCIERGE"].map((name, i) => (
+            {["HOME", "COLLECTION", "ARCHIVE ORDER", "ATELIER STORY", "CONCIERGE"].map((name) => (
               <div key={name} className="group cursor-pointer">
                 <span className="font-luxury-brand text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-[0.14em] text-[#3B2418] group-hover:text-[#8EC5FF] transition-colors inline-block relative">
                   {name}
@@ -709,7 +1534,6 @@ export default function ExperimentPage() {
             className="fixed inset-0 bg-[#2A160C]/60 backdrop-blur-sm transition-opacity"
           />
           <div className="fixed left-0 right-0 bottom-0 bg-[#FAF5EE] text-[#3B2418] z-50 rounded-t-3xl shadow-2xl p-6 sm:p-8 max-w-2xl mx-auto border-t border-[#3B2418]/15 animate-in slide-in-from-bottom duration-300">
-            {/* Sheet Grab Handle */}
             <div className="w-12 h-1.5 rounded-full bg-[#3B2418]/20 mx-auto mb-5" />
 
             <div className="flex items-center justify-between pb-4 border-b border-[#3B2418]/10 mb-5">
@@ -725,7 +1549,6 @@ export default function ExperimentPage() {
               </button>
             </div>
 
-            {/* Quick Category Grid */}
             <div className="grid grid-cols-2 gap-2.5 mb-5">
               {quickCategories.map((c) => (
                 <div key={c.name} className="p-3 rounded-xl bg-white border border-[#3B2418]/10 flex items-center justify-between">
