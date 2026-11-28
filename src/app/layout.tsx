@@ -34,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body
-        className="min-h-full flex flex-col bg-[#F2E8DA] text-[#3B2418] font-sans selection:bg-[#8EC5FF] selection:text-[#3B2418]"
+        className="min-h-full flex flex-col bg-[#F2E8DA] dark:bg-[#180E09] text-[#3B2418] dark:text-[#FAF5EE] transition-colors duration-350 font-sans selection:bg-[#8EC5FF] selection:text-[#3B2418]"
         suppressHydrationWarning
       >
         {children}

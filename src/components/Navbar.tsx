@@ -50,8 +50,10 @@ export default function Navbar() {
       localStorage.setItem("gcollection_theme", newTheme);
       if (newTheme === "dark") {
         document.documentElement.classList.add("dark");
+        document.body.classList.add("dark");
       } else {
         document.documentElement.classList.remove("dark");
+        document.body.classList.remove("dark");
       }
     }
   };
@@ -95,7 +97,7 @@ export default function Navbar() {
           {/* 1. Left Pill: Official G Collection Logo (Enlarged & Symmetrical) */}
           <Link
             href="/"
-            className="group flex items-center justify-center h-11 sm:h-12 px-4 sm:px-5 rounded-full bg-white/80 hover:bg-white backdrop-blur-xl border border-white/80 hover:border-[#3B2418]/20 ring-1 ring-[#3B2418]/5 shadow-[0_8px_30px_rgb(59,36,24,0.06)] hover:shadow-[0_8px_28px_rgba(59,36,24,0.12)] transition-all duration-300 shrink-0"
+            className="group flex items-center justify-center h-11 sm:h-12 px-4 sm:px-5 rounded-full bg-white/80 dark:bg-[#24150E]/85 hover:bg-white dark:hover:bg-[#2C1910] backdrop-blur-xl border border-white/80 dark:border-white/10 hover:border-[#3B2418]/20 ring-1 ring-[#3B2418]/5 dark:ring-white/10 shadow-[0_8px_30px_rgb(59,36,24,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-300 shrink-0"
           >
             <img
               src="/logo.png"
@@ -105,7 +107,7 @@ export default function Navbar() {
           </Link>
 
           {/* 2. Center Pill: Direct Navigation Links */}
-          <nav className="hidden lg:flex items-center h-11 sm:h-12 gap-1 px-2 rounded-full bg-white/55 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(59,36,24,0.06)] ring-1 ring-[#3B2418]/5">
+          <nav className="hidden lg:flex items-center h-11 sm:h-12 gap-1 px-2 rounded-full bg-white/55 dark:bg-[#24150E]/75 backdrop-blur-xl border border-white/80 dark:border-white/10 shadow-[0_8px_30px_rgb(59,36,24,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] ring-1 ring-[#3B2418]/5 dark:ring-white/10">
             {navLinks.map((link) => {
               const isActive =
                 link.href === "/"
@@ -119,7 +121,7 @@ export default function Navbar() {
                   className={`relative px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? "bg-[#3B2418] text-[#F2E8DA] shadow-sm"
-                      : "text-[#3B2418]/85 hover:text-[#3B2418] hover:bg-[#3B2418]/5"
+                      : "text-[#3B2418]/85 dark:text-[#FAF5EE]/85 hover:text-[#3B2418] dark:hover:text-[#FAF5EE] hover:bg-[#3B2418]/5 dark:hover:bg-white/10"
                   }`}
                 >
                   {link.name}
@@ -130,7 +132,7 @@ export default function Navbar() {
 
           {/* 3. Right Pill: Actions (Wishlist, Cart, Account, Hamburger) */}
           <div className="flex items-center">
-            <div className="flex items-center h-11 sm:h-12 gap-1 sm:gap-2 px-2 sm:px-3 rounded-full bg-white/80 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(59,36,24,0.06)] ring-1 ring-[#3B2418]/5 shrink-0">
+            <div className="flex items-center h-11 sm:h-12 gap-1 sm:gap-2 px-2 sm:px-3 rounded-full bg-white/80 dark:bg-[#24150E]/85 backdrop-blur-xl border border-white/80 dark:border-white/10 shadow-[0_8px_30px_rgb(59,36,24,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] ring-1 ring-[#3B2418]/5 dark:ring-white/10 shrink-0">
               {/* Wishlist Icon (Desktop only) */}
               <Link
                 href="/wishlist"
@@ -138,7 +140,7 @@ export default function Navbar() {
                 className={`hidden lg:flex relative p-2 rounded-full transition-all duration-200 group ${
                   pathname === "/wishlist"
                     ? "bg-[#3B2418] text-[#F2E8DA]"
-                    : "text-[#3B2418] hover:bg-[#3B2418]/8"
+                    : "text-[#3B2418] dark:text-[#FAF5EE] hover:bg-[#3B2418]/8 dark:hover:bg-white/10"
                 }`}
                 title="Wishlist"
               >
@@ -149,7 +151,7 @@ export default function Navbar() {
               </Link>
 
               {/* Divider (Desktop only) */}
-              <span className="hidden lg:block w-px h-4 bg-[#3B2418]/15" />
+              <span className="hidden lg:block w-px h-4 bg-[#3B2418]/15 dark:bg-white/15" />
 
               {/* Cart Icon (Visible on Both Desktop & Mobile) */}
               <Link
@@ -158,7 +160,7 @@ export default function Navbar() {
                 className={`relative p-2 rounded-full transition-all duration-200 group ${
                   pathname === "/cart"
                     ? "bg-[#3B2418] text-[#F2E8DA]"
-                    : "text-[#3B2418] hover:bg-[#3B2418]/8"
+                    : "text-[#3B2418] dark:text-[#FAF5EE] hover:bg-[#3B2418]/8 dark:hover:bg-white/10"
                 }`}
                 title="Shopping Cart"
               >
@@ -169,7 +171,7 @@ export default function Navbar() {
               </Link>
 
               {/* Divider (Desktop only) */}
-              <span className="hidden lg:block w-px h-4 bg-[#3B2418]/15" />
+              <span className="hidden lg:block w-px h-4 bg-[#3B2418]/15 dark:bg-white/15" />
 
               {/* Login / User Icon (Desktop only) */}
               <Link
@@ -178,7 +180,7 @@ export default function Navbar() {
                 className={`hidden lg:flex p-2 rounded-full transition-all duration-200 group ${
                   pathname === "/account"
                     ? "bg-[#3B2418] text-[#F2E8DA]"
-                    : "text-[#3B2418] hover:bg-[#3B2418]/8"
+                    : "text-[#3B2418] dark:text-[#FAF5EE] hover:bg-[#3B2418]/8 dark:hover:bg-white/10"
                 }`}
                 title="Sign In / Account"
               >
@@ -187,13 +189,13 @@ export default function Navbar() {
 
               {/* Mobile Divider & Touch-Friendly Hamburger Menu Toggle */}
               <div className="lg:hidden flex items-center">
-                <span className="w-px h-4 bg-[#3B2418]/15 mr-0.5" />
+                <span className="w-px h-4 bg-[#3B2418]/15 dark:bg-white/15 mr-0.5" />
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
                   aria-label="Open navigation menu"
                   aria-expanded={mobileMenuOpen}
-                  className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full text-[#3B2418] hover:bg-[#3B2418]/10 active:bg-[#3B2418]/20 transition-all duration-150 cursor-pointer select-none touch-manipulation"
+                  className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full text-[#3B2418] dark:text-[#FAF5EE] hover:bg-[#3B2418]/10 dark:hover:bg-white/10 active:bg-[#3B2418]/20 transition-all duration-150 cursor-pointer select-none touch-manipulation"
                 >
                   <Menu className="w-5 h-5 pointer-events-none" />
                 </button>
@@ -272,8 +274,8 @@ export default function Navbar() {
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#3B2418]/5 dark:bg-white/10 flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4 text-[#3B2418] dark:text-[#FAF5EE]" />
+                  <div className="w-8 h-8 rounded-full bg-[#8EC5FF]/15 border border-[#8EC5FF]/25 flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4 text-[#8EC5FF]" />
                   </div>
                   <div className="flex flex-col text-left">
                     <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
@@ -284,7 +286,7 @@ export default function Navbar() {
                     </span>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 opacity-40 group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight className="w-4 h-4 text-[#8EC5FF] group-hover:translate-x-1 transition-transform" />
               </Link>
 
               {/* 2. Categories */}
@@ -295,8 +297,8 @@ export default function Navbar() {
                   className="flex items-center justify-between px-1 py-1 text-[#3B2418] dark:text-[#FAF5EE] group"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#8EC5FF]/20 flex items-center justify-center shrink-0">
-                      <LayoutGrid className="w-4 h-4 text-[#3B2418] dark:text-[#8EC5FF]" />
+                    <div className="w-8 h-8 rounded-full bg-[#8EC5FF]/15 border border-[#8EC5FF]/25 flex items-center justify-center shrink-0">
+                      <LayoutGrid className="w-4 h-4 text-[#8EC5FF]" />
                     </div>
                     <div className="flex flex-col text-left">
                       <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
@@ -307,9 +309,12 @@ export default function Navbar() {
                       </span>
                     </div>
                   </div>
-                  <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#8EC5FF]/30 text-[#3B2418] dark:text-[#8EC5FF]">
-                    6 Collections
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#8EC5FF]/30 text-[#3B2418] dark:text-[#8EC5FF]">
+                      6 Collections
+                    </span>
+                    <ChevronRight className="w-4 h-4 text-[#8EC5FF] group-hover:translate-x-1 transition-transform" />
+                  </div>
                 </Link>
 
                 {/* Category Chips */}
@@ -338,8 +343,8 @@ export default function Navbar() {
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#3B2418]/5 dark:bg-white/10 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-4 h-4 text-[#3B2418] dark:text-[#FAF5EE]" />
+                  <div className="w-8 h-8 rounded-full bg-[#8EC5FF]/15 border border-[#8EC5FF]/25 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4 h-4 text-[#8EC5FF]" />
                   </div>
                   <div className="flex flex-col text-left">
                     <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
@@ -350,7 +355,7 @@ export default function Navbar() {
                     </span>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 opacity-40 group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight className="w-4 h-4 text-[#8EC5FF] group-hover:translate-x-1 transition-transform" />
               </Link>
 
               {/* 4. Help and Support */}
@@ -364,8 +369,8 @@ export default function Navbar() {
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#3B2418]/5 dark:bg-white/10 flex items-center justify-center shrink-0">
-                    <HelpCircle className="w-4 h-4 text-[#3B2418] dark:text-[#FAF5EE]" />
+                  <div className="w-8 h-8 rounded-full bg-[#8EC5FF]/15 border border-[#8EC5FF]/25 flex items-center justify-center shrink-0">
+                    <HelpCircle className="w-4 h-4 text-[#8EC5FF]" />
                   </div>
                   <div className="flex flex-col text-left">
                     <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
@@ -376,7 +381,7 @@ export default function Navbar() {
                     </span>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 opacity-40 group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight className="w-4 h-4 text-[#8EC5FF] group-hover:translate-x-1 transition-transform" />
               </Link>
             </nav>
           </div>
@@ -395,7 +400,7 @@ export default function Navbar() {
             {/* 5. Dark and Light Mode Buttons */}
             <div className="relative p-1 rounded-full bg-[#3B2418]/8 dark:bg-white/10 border border-[#3B2418]/10 dark:border-white/10 flex items-center">
               <div
-                className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-[#3B2418] dark:bg-[#FAF5EE] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-events-none"
+                className="absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-[#3B2418] dark:bg-[#8EC5FF] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] pointer-events-none"
                 style={{
                   transform: theme === "dark" ? "translateX(calc(100% + 4px))" : "translateX(2px)",
                 }}
@@ -410,7 +415,7 @@ export default function Navbar() {
                     : "text-[#3B2418]/70 hover:text-[#3B2418] dark:text-[#FAF5EE]/70"
                 }`}
               >
-                <Sun className="w-3.5 h-3.5" />
+                <Sun className="w-3.5 h-3.5 text-[#8EC5FF]" />
                 <span>Light</span>
               </button>
 
@@ -423,7 +428,7 @@ export default function Navbar() {
                     : "text-[#3B2418]/70 hover:text-[#3B2418] dark:text-[#FAF5EE]/70"
                 }`}
               >
-                <Moon className="w-3.5 h-3.5" />
+                <Moon className={`w-3.5 h-3.5 ${theme === "dark" ? "text-[#180E09]" : "text-[#8EC5FF]"}`} />
                 <span>Dark</span>
               </button>
             </div>

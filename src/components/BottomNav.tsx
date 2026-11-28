@@ -53,7 +53,7 @@ export default function BottomNav() {
         {/* Soft Ambient Luminous Glass Halo */}
         <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8EC5FF]/30 via-white/40 to-[#C88A4B]/25 blur-xl -z-10" />
 
-        <nav className="relative w-full rounded-full bg-white/70 backdrop-blur-3xl border border-white/80 shadow-[0_20px_50px_rgba(59,36,24,0.18),inset_0_1px_2px_rgba(255,255,255,0.95)] ring-1 ring-[#3B2418]/8 p-1.5 flex items-center justify-between overflow-hidden">
+        <nav className="relative w-full rounded-full bg-white/70 dark:bg-[#20140D]/85 backdrop-blur-3xl border border-white/80 dark:border-white/10 shadow-[0_20px_50px_rgba(59,36,24,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] ring-1 ring-[#3B2418]/8 dark:ring-white/10 p-1.5 flex items-center justify-between overflow-hidden">
           {/* Jiggly Liquid Sliding Active Capsule Pill */}
           {nav1ActiveIndex >= 0 && (
             <div
@@ -66,7 +66,7 @@ export default function BottomNav() {
               {/* Inner Jelly Squash & Stretch Core triggered on active tab change */}
               <div
                 key={activeTab}
-                className="w-full h-full rounded-full bg-[#3B2418] border-t border-white/20 animate-jelly shadow-inner"
+                className="w-full h-full rounded-full bg-[#3B2418] dark:bg-[#8EC5FF] border-t border-white/20 animate-jelly shadow-inner"
               />
             </div>
           )}
@@ -85,14 +85,14 @@ export default function BottomNav() {
                   <Icon
                     className={`w-4 h-4 transition-colors duration-200 ${
                       isActive
-                        ? "text-[#FAF5EE]"
-                        : "text-[#3B2418]/65 group-hover:text-[#3B2418]"
+                        ? "text-[#FAF5EE] dark:text-[#180E09]"
+                        : "text-[#3B2418]/65 dark:text-[#FAF5EE]/70 hover:text-[#3B2418] dark:hover:text-[#FAF5EE]"
                     }`}
                   />
                 </div>
                 <span
                   className={`text-[9px] font-bold mt-0.5 tracking-tight transition-colors duration-200 select-none ${
-                    isActive ? "text-[#FAF5EE]" : "text-[#3B2418]/65"
+                    isActive ? "text-[#FAF5EE] dark:text-[#180E09]" : "text-[#3B2418]/65 dark:text-[#FAF5EE]/70"
                   }`}
                 >
                   {tab.label}
