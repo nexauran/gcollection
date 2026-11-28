@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BottomNav from "@/components/BottomNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         {children}
+        <BottomNav />
       </body>
     </html>
   );
