@@ -290,47 +290,35 @@ export default function Navbar() {
               </Link>
 
               {/* 2. Categories */}
-              <div className="flex flex-col rounded-2xl bg-white/40 dark:bg-white/5 border border-[#3B2418]/5 dark:border-white/5 p-2.5">
-                <Link
-                  href="/shop"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between px-1 py-1 text-[#3B2418] dark:text-[#FAF5EE] group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#8EC5FF]/15 border border-[#8EC5FF]/25 flex items-center justify-center shrink-0">
-                      <LayoutGrid className="w-4 h-4 text-[#8EC5FF]" />
-                    </div>
-                    <div className="flex flex-col text-left">
-                      <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
-                        Categories
-                      </span>
-                      <span className="text-[9.5px] mt-1 leading-none font-medium opacity-60">
-                        Art, Stationery & DIY Essentials
-                      </span>
-                    </div>
+              <Link
+                href="/shop"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`group relative flex items-center justify-between px-3.5 py-3 rounded-2xl transition-all duration-200 ${
+                  pathname === "/shop"
+                    ? "bg-[#3B2418] text-[#FAF5EE] shadow-[0_8px_20px_rgba(59,36,24,0.2)]"
+                    : "text-[#3B2418] dark:text-[#FAF5EE] hover:bg-white/80 dark:hover:bg-white/10 hover:translate-x-1"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#8EC5FF]/15 border border-[#8EC5FF]/25 flex items-center justify-center shrink-0">
+                    <LayoutGrid className="w-4 h-4 text-[#8EC5FF]" />
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#8EC5FF]/30 text-[#3B2418] dark:text-[#8EC5FF]">
-                      6 Collections
+                  <div className="flex flex-col text-left">
+                    <span className="text-xs font-black tracking-[0.12em] uppercase leading-none">
+                      Categories
                     </span>
-                    <ChevronRight className="w-4 h-4 text-[#8EC5FF] group-hover:translate-x-1 transition-transform" />
+                    <span className="text-[9.5px] mt-1 leading-none font-medium opacity-60">
+                      Explore All 6 Departments
+                    </span>
                   </div>
-                </Link>
-
-                {/* Category Chips */}
-                <div className="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-[#3B2418]/8 dark:border-white/8">
-                  {quickCategories.map((cat) => (
-                    <Link
-                      key={cat.name}
-                      href={cat.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="px-2.5 py-1 rounded-full bg-white/80 dark:bg-white/10 hover:bg-white text-[10px] font-bold text-[#3B2418] dark:text-[#FAF5EE] hover:text-[#8EC5FF] transition-colors shadow-2xs"
-                    >
-                      {cat.name}
-                    </Link>
-                  ))}
                 </div>
-              </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#8EC5FF]/25 text-[#3B2418] dark:text-[#8EC5FF]">
+                    6 Collections
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-[#8EC5FF] group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
 
               {/* 3. About Us */}
               <Link
