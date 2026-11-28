@@ -39,20 +39,22 @@ export default function ComingSoon({
         {/* Animated Visual Centerpiece */}
         <div className="relative mb-6 sm:mb-8 flex items-center justify-center">
           {/* Outer Pulsing Expanding Rings */}
-          <div className="absolute w-40 sm:w-48 h-40 sm:h-48 rounded-full border border-[#8EC5FF]/30 animate-ping opacity-30 pointer-events-none" />
-          <div className="absolute w-32 sm:w-40 h-32 sm:h-40 rounded-full border-2 border-dashed border-[#3B2418]/15 animate-[spin_20s_linear_infinite] pointer-events-none" />
+          <div className="absolute w-44 sm:w-52 h-44 sm:h-52 rounded-full border border-[#8EC5FF]/30 animate-ping opacity-30 pointer-events-none" />
+          <div className="absolute w-36 sm:w-44 h-36 sm:h-44 rounded-full border-2 border-dashed border-[#3B2418]/15 animate-[spin_20s_linear_infinite] pointer-events-none" />
 
           {/* Luminous Glow Backdrop */}
-          <div className="w-24 sm:w-28 h-24 sm:h-28 rounded-3xl bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_16px_40px_rgba(59,36,24,0.1)] flex items-center justify-center relative transform group hover:rotate-6 transition-transform duration-500">
+          <div className="px-6 py-4 min-w-[140px] sm:min-w-[160px] h-24 sm:h-28 rounded-3xl bg-white/80 backdrop-blur-xl border border-white/90 shadow-[0_16px_40px_rgba(59,36,24,0.1)] flex items-center justify-center relative transform group hover:scale-105 transition-all duration-500">
             {/* Soft Ambient Inner Glow */}
             <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#8EC5FF]/25 via-transparent to-[#3B2418]/5 pointer-events-none" />
             
-            {/* Floating Brand Emblem & Sparkle */}
-            <div className="relative flex flex-col items-center justify-center">
-              <span className="font-druk-wide text-2xl sm:text-3xl bg-[#3B2418] text-[#8EC5FF] px-3.5 py-1.5 rounded-lg shadow-sm leading-none">
-                G
-              </span>
-              <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#8EC5FF] text-[#3B2418] flex items-center justify-center shadow-2xs animate-bounce">
+            {/* Floating Brand Logo & Sparkle */}
+            <div className="relative flex items-center justify-center">
+              <img
+                src="/logo.png"
+                alt="G COLLECTION"
+                className="h-10 sm:h-12 w-auto max-w-[130px] sm:max-w-[150px] object-contain filter drop-shadow-2xs transition-transform duration-300 group-hover:scale-105"
+              />
+              <div className="absolute -top-3 -right-4 w-6 h-6 rounded-full bg-[#8EC5FF] text-[#3B2418] flex items-center justify-center shadow-2xs animate-bounce">
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
             </div>
