@@ -6,7 +6,7 @@ import { Sparkles, ChevronDown } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="relative min-h-[100svh] w-full bg-[#F2E8DA] dark:bg-[#180E09] text-[#3B2418] dark:text-[#FAF5EE] transition-colors duration-350 flex flex-col justify-between items-center px-4 sm:px-6 md:px-8 pt-24 sm:pt-32 md:pt-36 pb-24 lg:pb-6 overflow-hidden selection:bg-[#8EC5FF] selection:text-[#3B2418]">
+    <div className="relative min-h-[100svh] w-full bg-[#F2E8DA] text-[#3B2418] flex flex-col justify-between items-center px-4 sm:px-6 md:px-8 pt-24 sm:pt-32 md:pt-36 pb-24 lg:pb-6 overflow-hidden selection:bg-[#8EC5FF] selection:text-[#3B2418]">
 
       {/* 0. Frosted Glass Floating Navbar */}
       <Navbar />
@@ -143,27 +143,27 @@ export default function Home() {
 
         {/* The G Collection: Druk Wide with Brown Box & Baby Blue G */}
         <div className="mt-3.5 sm:mt-5 w-[96%] max-w-[420px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[820px] flex items-center justify-center animate-in fade-in duration-500">
-          <h1 className="font-druk-wide text-xl sm:text-2xl md:text-3xl text-[#3B2418] dark:text-[#FAF5EE] text-center w-full leading-none flex items-center justify-center flex-wrap gap-1.5 sm:gap-2">
+          <h1 className="font-druk-wide text-xl sm:text-2xl md:text-3xl text-[#3B2418] text-center w-full leading-none flex items-center justify-center flex-wrap gap-1.5 sm:gap-2">
             <span>THE</span>
-            <span className="bg-[#3B2418] dark:bg-[#FAF5EE] text-[#8EC5FF] dark:text-[#180E09] px-2 py-0.5 rounded-sm">G</span>
+            <span className="bg-[#3B2418] text-[#8EC5FF] px-2 py-0.5 rounded-sm">G</span>
             <span>COLLECTION</span>
           </h1>
         </div>
 
         {/* Below Logo: Brand Tagline */}
         <div className="mt-1 sm:mt-1.5 animate-in fade-in duration-700">
-          <div className="inline-block text-[10px] sm:text-xs font-bold tracking-[0.3em] text-[#3B2418]/80 dark:text-[#FAF5EE]/80 uppercase">
+          <div className="inline-block text-[10px] sm:text-xs font-bold tracking-[0.3em] text-[#3B2418]/80 uppercase">
             CRAFT &bull; CREATE &bull; GIFT
           </div>
         </div>
 
         {/* Main Headline */}
-        <h2 className="mt-1 sm:mt-1.5 text-lg sm:text-2xl md:text-3xl lg:text-[2.25rem] font-black uppercase tracking-tight text-[#3B2418] dark:text-[#FAF5EE] leading-tight drop-shadow-2xs">
+        <h2 className="mt-1 sm:mt-1.5 text-lg sm:text-2xl md:text-3xl lg:text-[2.25rem] font-black uppercase tracking-tight text-[#3B2418] leading-tight drop-shadow-2xs">
           DISCOVER MORE. CREATE MORE.
         </h2>
 
         {/* Brand Description */}
-        <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#3B2418]/80 dark:text-[#FAF5EE]/80 max-w-lg mx-auto leading-relaxed font-medium px-2">
+        <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#3B2418]/80 max-w-lg mx-auto leading-relaxed font-medium px-2">
           Your destination for creative products, art and craft supplies, stationery, gifts, accessories and everyday lifestyle essentials.
         </p>
 
@@ -173,7 +173,7 @@ export default function Home() {
           {/* Primary CTA: SHOP NOW → */}
           <a
             href="/shop"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full bg-[#3B2418] dark:bg-[#8EC5FF] text-[#F2E8DA] dark:text-[#180E09] hover:bg-[#8EC5FF] hover:text-[#3B2418] dark:hover:bg-white font-black text-xs uppercase tracking-[0.16em] shadow-[0_8px_20px_rgba(59,36,24,0.18)] dark:shadow-[0_8px_25px_rgba(142,197,255,0.35)] active:scale-95 transition-all duration-300 border border-[#3B2418] dark:border-[#8EC5FF] cursor-pointer group"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full bg-[#3B2418] text-[#F2E8DA] hover:bg-[#8EC5FF] hover:text-[#3B2418] font-black text-xs uppercase tracking-[0.16em] shadow-[0_8px_20px_rgba(59,36,24,0.18)] active:scale-95 transition-all duration-300 border border-[#3B2418] cursor-pointer group"
           >
             <span>SHOP NOW</span>
             <span className="text-sm group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
@@ -182,7 +182,7 @@ export default function Home() {
           {/* Secondary CTA: EXPLORE CATEGORIES */}
           <a
             href="/shop"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-transparent hover:bg-[#3B2418] dark:hover:bg-[#FAF5EE] text-[#3B2418] dark:text-[#FAF5EE] hover:text-[#F2E8DA] dark:hover:text-[#180E09] font-extrabold text-xs uppercase tracking-[0.16em] active:scale-95 transition-all duration-300 border-2 border-[#3B2418] dark:border-[#FAF5EE] cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-transparent hover:bg-[#3B2418] text-[#3B2418] hover:text-[#F2E8DA] font-extrabold text-xs uppercase tracking-[0.16em] active:scale-95 transition-all duration-300 border-2 border-[#3B2418] cursor-pointer"
           >
             <span>EXPLORE CATEGORIES</span>
           </a>
