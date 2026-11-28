@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800;6..96,900&family=Cinzel:wght@800;900&family=Playfair+Display:wght@800;900&display=swap');
 @source "../**/*.{js,ts,jsx,tsx,mdx}";
 
 /* Druk Font Family */
@@ -106,9 +107,9 @@ body {
 }
 
 .font-luxury-brand {
-  font-family: 'Bodoni MT', Didot, 'Playfair Display', 'Cinzel', Georgia, serif;
+  font-family: 'Playfair Display', 'Bodoni Moda', 'Cinzel', Didot, 'Bodoni MT', Georgia, serif;
   letter-spacing: 0.14em;
-  font-weight: 800;
+  font-weight: 900;
   text-transform: uppercase;
 }
 

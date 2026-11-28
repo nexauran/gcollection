@@ -141,10 +141,10 @@ export default function Home() {
           </div>
         </div>
 
-        {/* The G Collection: Enlarged horizontally to match the length of the logo */}
-        <div className="mt-3 sm:mt-4 w-[96%] max-w-[420px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[820px] flex items-center justify-center animate-in fade-in duration-500">
-          <h1 className="font-luxury-brand text-lg sm:text-2xl md:text-3xl lg:text-[2.35rem] font-bold uppercase tracking-[0.24em] sm:tracking-[0.32em] md:tracking-[0.36em] text-[#3B2418] text-center w-full leading-none drop-shadow-2xs">
-            THE <span className="text-[#8EC5FF] font-black">G</span> COLLECTION
+        {/* The G Collection: Enlarged horizontally with bold luxury weight to match the logo */}
+        <div className="mt-3.5 sm:mt-5 w-[96%] max-w-[420px] sm:max-w-[580px] md:max-w-[700px] lg:max-w-[820px] flex items-center justify-center animate-in fade-in duration-500">
+          <h1 className="font-luxury-brand text-xl sm:text-3xl md:text-4xl lg:text-[2.75rem] xl:text-[3.1rem] font-black uppercase tracking-[0.16em] sm:tracking-[0.24em] md:tracking-[0.28em] lg:tracking-[0.3em] text-[#3B2418] text-center w-full leading-none drop-shadow-sm">
+            THE <span className="text-[#8EC5FF] font-black drop-shadow-[0_2px_4px_rgba(59,36,24,0.15)]">G</span> COLLECTION
           </h1>
         </div>
 
