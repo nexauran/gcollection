@@ -172,18 +172,27 @@ export default function Navbar() {
       </header>
 
       {/* =========================================================================
-          LUXURY EDITORIAL ATELIER MOBILE SIDE DRAWER
+          LUXURY EDITORIAL ATELIER MOBILE SIDE DRAWER (Smooth Sliding Animation)
       ========================================================================= */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50">
-          {/* Frosted Dark Backdrop Blur Overlay */}
-          <div
-            onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 bg-[#2A160C]/60 backdrop-blur-sm cursor-pointer"
-          />
+      <div
+        className={`lg:hidden fixed inset-0 z-50 ${
+          mobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+      >
+        {/* Frosted Dark Backdrop Blur Overlay with Smooth Fade */}
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className={`fixed inset-0 bg-[#2A160C]/60 backdrop-blur-sm cursor-pointer transition-opacity duration-300 ease-out ${
+            mobileMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
+        />
 
-          {/* Luxury Atelier Drawer (Slides from Right with Rounded Left Corner & Tactile Linen) */}
-          <div className="fixed top-0 right-0 bottom-0 w-[84vw] max-w-[340px] bg-[#FAF5EE] rounded-l-[32px] border-l border-white/80 shadow-[-16px_0_50px_rgba(59,36,24,0.35)] flex flex-col justify-between p-6 z-10 overflow-y-auto">
+        {/* Luxury Atelier Drawer (Smoothly Slides from Right with Fluid Curve) */}
+        <div
+          className={`fixed top-0 right-0 bottom-0 w-[84vw] max-w-[340px] bg-[#FAF5EE] rounded-l-[32px] border-l border-white/80 shadow-[-16px_0_50px_rgba(59,36,24,0.35)] flex flex-col justify-between p-6 z-10 overflow-y-auto transform transition-transform duration-400 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform ${
+            mobileMenuOpen ? "translate-x-0 pointer-events-auto" : "translate-x-full pointer-events-none"
+          }`}
+        >
           
           {/* Top Section: Header & Nav Rows */}
           <div className="flex flex-col">
@@ -332,7 +341,6 @@ export default function Navbar() {
 
           </div>
         </div>
-      )}
     </>
   );
 }
