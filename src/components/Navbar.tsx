@@ -98,14 +98,14 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-40 pt-3 sm:pt-6 px-3.5 sm:px-6 md:px-8">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
-          {/* 1. Left Pill: Official G Collection Logo */}
+          {/* 1. Left Pill: Official MAKERS ARK Logo */}
           <Link
             href="/"
             className="group flex items-center justify-center h-11 sm:h-12 px-4 sm:px-5 rounded-full bg-white/80 hover:bg-white backdrop-blur-xl border border-white/80 hover:border-[#3B2418]/20 ring-1 ring-[#3B2418]/5 shadow-[0_8px_30px_rgb(59,36,24,0.06)] transition-all duration-300 shrink-0"
           >
             <img
-              src="/logo.png"
-              alt="G COLLECTION"
+              src="/exp-assets/makers_ark_clean_no_background.png"
+              alt="MAKERS ARK"
               className="h-8 sm:h-9 w-auto max-w-[125px] sm:max-w-[145px] object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-2xs"
             />
           </Link>
@@ -254,9 +254,9 @@ export default function Navbar() {
                 className="flex items-center"
               >
                 <img
-                  src="/logo.png"
-                  alt="G COLLECTION"
-                  className="h-7 w-auto object-contain filter drop-shadow-2xs"
+                  src="/exp-assets/makers_ark_clean_no_background.png"
+                  alt="MAKERS ARK"
+                  className="h-8 w-auto object-contain filter drop-shadow-2xs"
                 />
               </Link>
 

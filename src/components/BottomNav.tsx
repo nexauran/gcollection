@@ -14,7 +14,6 @@ import {
 export default function BottomNav() {
   const pathname = usePathname();
 
-  // Exclude /exp so the experimental simulator page keeps its own sandbox controls
   if (pathname === "/exp") {
     return null;
   }
