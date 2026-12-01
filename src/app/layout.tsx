@@ -3,16 +3,16 @@ import BottomNav from "@/components/BottomNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "G Collection | Discover More. Create More.",
+  title: "MAKERS ARK | The Creative Ecosystem",
   description:
-    "G Collection is an online shopping destination bringing together creative products, art & craft supplies, DIY essentials, stationery, gifts and lifestyle finds across India.",
+    "MAKERS ARK is a creative ecosystem bringing together art & craft supplies, frames, DIY kits, stationery, tutorials, and a community for makers across India.",
   keywords: [
-    "G Collection",
+    "MAKERS ARK",
+    "The Creative Ecosystem",
+    "Custom prints",
     "Art and craft supplies",
     "DIY essentials",
-    "Stationery online",
-    "Gifts and accessories",
-    "Lifestyle products",
+    "Creative goods",
     "Online shopping India",
   ],
   icons: {

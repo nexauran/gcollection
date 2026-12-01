@@ -6,9 +6,9 @@ import { usePathname } from "next/navigation";
 import {
   Home,
   ShoppingBag,
+  Compass,
   Package,
   Heart,
-  User,
 } from "lucide-react";
 
 export default function BottomNav() {
@@ -21,17 +21,17 @@ export default function BottomNav() {
   const nav1Tabs = [
     { id: "home", label: "Home", href: "/", icon: Home },
     { id: "shop", label: "Shop", href: "/shop", icon: ShoppingBag },
+    { id: "discover", label: "Discover", href: "/discover", icon: Compass },
     { id: "orders", label: "Orders", href: "/my-order", icon: Package },
-    { id: "saved", label: "Saved", href: "/wishlist", icon: Heart },
-    { id: "account", label: "Account", href: "/account", icon: User },
+    { id: "wishlist", label: "Wishlist", href: "/wishlist", icon: Heart },
   ];
 
   const getActiveTabFromPath = (path: string | null) => {
     if (!path || path === "/") return "home";
     if (path.startsWith("/shop")) return "shop";
+    if (path.startsWith("/discover")) return "discover";
     if (path.startsWith("/my-order")) return "orders";
-    if (path.startsWith("/wishlist")) return "saved";
-    if (path.startsWith("/account")) return "account";
+    if (path.startsWith("/wishlist")) return "wishlist";
     return "";
   };
 

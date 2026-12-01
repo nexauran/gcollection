@@ -45,9 +45,9 @@ export default function ComingSoon({
           {/* Floating Enlarged Brand Logo & Sparkle Badge */}
           <div className="relative flex items-center justify-center group z-10">
             <img
-              src="/logo.png"
-              alt="G COLLECTION"
-              className="h-16 sm:h-20 w-auto max-w-[200px] sm:max-w-[250px] object-contain filter drop-shadow-[0_10px_25px_rgba(59,36,24,0.12)] transition-transform duration-300 group-hover:scale-105"
+              src="/exp-assets/makers_ark_clean_no_background.png"
+              alt="MAKERS ARK"
+              className="h-20 sm:h-24 w-auto max-w-[220px] sm:max-w-[280px] object-contain filter drop-shadow-[0_10px_25px_rgba(59,36,24,0.14)] transition-transform duration-300 group-hover:scale-105"
             />
             <div className="absolute -top-2.5 -right-3.5 sm:-top-3 sm:-right-4 w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-[#8EC5FF] text-[#3B2418] flex items-center justify-center shadow-sm animate-bounce">
               <Sparkles className="w-3.5 sm:w-4 h-3.5 sm:h-4" />

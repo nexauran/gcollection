@@ -89,8 +89,8 @@ export default function Navbar() {
   const navLinks = [
     { name: "home", label: "HOME", href: "/", index: "01", sub: "Frontpage & Atelier" },
     { name: "shop", label: "SHOP", href: "/shop", index: "02", sub: "Complete Catalogue", tag: "6 Categories" },
-    { name: "my order", label: "MY ORDER", href: "/my-order", index: "03", sub: "Track Delivery Status" },
-    { name: "about us", label: "ABOUT US", href: "/about", index: "04", sub: "Craft Roots & Story" },
+    { name: "discover", label: "DISCOVER", href: "/discover", index: "03", sub: "Ideas & Inspiration" },
+    { name: "my orders", label: "MY ORDERS", href: "/my-order", index: "04", sub: "Track Delivery Status" },
     { name: "contact us", label: "CONTACT US", href: "/contact", index: "05", sub: "Care & Inquiries" },
   ];
 
@@ -181,7 +181,7 @@ export default function Navbar() {
               <Link
                 href="/account"
                 aria-label={user ? `Account (${user.name})` : "Login / Account"}
-                className={`hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full transition-all duration-200 group ${
+                className={`hidden lg:flex items-center justify-center p-1.5 rounded-full transition-all duration-200 group ${
                   pathname === "/account"
                     ? "bg-[#3B2418] text-[#F2E8DA]"
                     : "text-[#3B2418] hover:bg-[#3B2418]/8"
@@ -189,16 +189,11 @@ export default function Navbar() {
                 title={user ? `Signed in as ${user.name}` : "Sign In / Account"}
               >
                 {user ? (
-                  <>
-                    <div className="w-6 h-6 rounded-full bg-[#8EC5FF] text-[#3B2418] font-black text-[11px] flex items-center justify-center shrink-0">
-                      {user.name ? user.name.charAt(0).toUpperCase() : "U"}
-                    </div>
-                    <span className="text-xs font-bold uppercase tracking-wider max-w-[80px] truncate">
-                      {user.name.split(" ")[0]}
-                    </span>
-                  </>
+                  <div className="w-7 h-7 rounded-full bg-[#8EC5FF] text-[#3B2418] font-black text-xs flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
+                    {user.name ? user.name.charAt(0).toUpperCase() : "U"}
+                  </div>
                 ) : (
-                  <User className="w-5 h-5 group-hover:scale-110 transition-transform duration-200" />
+                  <User className="w-5 h-5 m-0.5 group-hover:scale-110 transition-transform duration-200" />
                 )}
               </Link>
 

@@ -131,13 +131,14 @@ export default function NotFound() {
       {/* Main 404 Atelier Exhibition Stage */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-20 sm:pt-24 pb-8 max-w-3xl mx-auto w-full my-auto">
         
-        {/* Archival Monogram Seal */}
-        <div className="relative mb-2 sm:mb-3">
-          <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-[#FAF5EE]/90 backdrop-blur-md border border-[#3B2418]/12 shadow-[0_8px_24px_rgba(59,36,24,0.06)] flex items-center justify-center relative group">
-            <Compass className="w-5 h-5 sm:w-6 sm:h-6 text-[#3B2418]/80 transition-transform duration-500 group-hover:rotate-45" />
-            <div className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#8EC5FF] ring-2 ring-[#F2E8DA]" />
-          </div>
-          <span className="block mt-1.5 text-[9px] sm:text-[10px] font-mono tracking-[0.28em] uppercase text-[#3B2418]/50">
+        {/* MAKERS ARK Brand Logo Seal */}
+        <div className="relative mb-3 sm:mb-4 flex flex-col items-center">
+          <img
+            src="/exp-assets/makers_ark_clean_no_background.png"
+            alt="MAKERS ARK"
+            className="h-16 sm:h-20 md:h-24 w-auto object-contain drop-shadow-[0_10px_24px_rgba(59,36,24,0.16)]"
+          />
+          <span className="block mt-2 text-[9px] sm:text-[10px] font-mono tracking-[0.28em] uppercase text-[#3B2418]/50">
             FOLIO &bull; INDEX 404
           </span>
         </div>
